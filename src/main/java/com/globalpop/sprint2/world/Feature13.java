@@ -105,11 +105,12 @@ public class Feature13 {
                 continue;
             }
             System.out.printf("%-4d %-21s | %-25s | %-20s | %,15d%n",
-                    rank++,
+                    rank,
                     city.getCityName(),
                     city.getCountry(),
                     city.getDistrict(),
                     city.getPopulation());
+            rank++;
         }
         System.out.println("==========================================================================================");
         System.out.printf("Total cities displayed: %d%n", rank - 1);
