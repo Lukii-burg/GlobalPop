@@ -70,7 +70,7 @@ public class Main {
         try {
             runFeature(featureNumber);
 
-        } catch (Exception e) {
+        } catch (SQLException e) {
 
             System.err.println(
                     "Error running Feature " + featureNumber
