@@ -3,12 +3,12 @@ package com.globalpop.model;
 
 /**
  * Model class representing a Language Report record.
- * Contains language name, estimated speakers,
+ * Contains languageName name, estimated speakers,
  * and percentage of world population.
  */
 public class Language {
 
-    private String language;
+    private String languageName;
     private long speakers;
     private double worldPercentage;
 
@@ -16,21 +16,21 @@ public class Language {
     }
 
     public Language(
-            String language,
+            String languageName,
             long speakers,
             double worldPercentage) {
 
-        this.language = language;
+        this.languageName = languageName;
         this.speakers = speakers;
         this.worldPercentage = worldPercentage;
     }
 
-    public String getLanguage() {
-        return language;
+    public String getLanguageName() {
+        return languageName;
     }
 
-    public void setLanguage(String language) {
-        this.language = language;
+    public void setLanguageName(String languageName) {
+        this.languageName = languageName;
     }
 
     public long getSpeakers() {
@@ -52,7 +52,7 @@ public class Language {
     @Override
     public String toString() {
         return "Language{" +
-                "language='" + language + '\'' +
+                "language='" + languageName + '\'' +
                 ", speakers=" + speakers +
                 ", worldPercentage=" +
                 String.format("%.2f", worldPercentage) + "%" +
