@@ -3,7 +3,7 @@ package com.globalpop.sprint3.Urban_vs_Rural_Population;
 
 import com.globalpop.model.PopulationLivingInVsOutOfCities;
 import org.junit.jupiter.api.Test;
-
+import java.sql.SQLException;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
@@ -98,4 +98,97 @@ class Feature23Test {
         assertTrue(output.contains("Continent"));
         assertTrue(output.contains("Total continents displayed: 0"));
     }
+
+    @Test
+    void testGenerateAndDisplayReportWithEmptyResults() {
+        Feature23 feature = new Feature23() {
+            @Override
+            List<PopulationLivingInVsOutOfCities> getPopulationReports() {
+                return List.of();
+            }
+        };
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try (PrintStream testOut =
+                     new PrintStream(output, true, StandardCharsets.UTF_8)) {
+
+            System.setOut(testOut);
+            feature.generateAndDisplayReport();
+
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String result = output.toString(StandardCharsets.UTF_8);
+
+        assertTrue(result.contains("Feature 23"));
+        assertTrue(result.contains("No population data was found."));
+    }
+
+    @Test
+    void testGenerateAndDisplayReportWithValidResults() {
+        Feature23 feature = new Feature23() {
+            @Override
+            List<PopulationLivingInVsOutOfCities> getPopulationReports() {
+                return List.of(
+                        new PopulationLivingInVsOutOfCities(
+                                "Asia", 1000000L, 600000L, 400000L),
+                        new PopulationLivingInVsOutOfCities(
+                                "Europe", 500000L, 350000L, 150000L)
+                );
+            }
+        };
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try (PrintStream testOut =
+                     new PrintStream(output, true, StandardCharsets.UTF_8)) {
+
+            System.setOut(testOut);
+            feature.generateAndDisplayReport();
+
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String result = output.toString(StandardCharsets.UTF_8);
+
+        assertTrue(result.contains("Feature 23"));
+        assertTrue(result.contains("Asia"));
+        assertTrue(result.contains("Europe"));
+        assertTrue(result.contains("Total continents displayed: 2"));
+    }
+
+    @Test
+    void testGenerateAndDisplayReportHandlesSQLException() {
+        Feature23 feature = new Feature23() {
+            @Override
+            List<PopulationLivingInVsOutOfCities> getPopulationReports()
+                    throws SQLException {
+                throw new SQLException("Test database error");
+            }
+        };
+
+        ByteArrayOutputStream errorOutput = new ByteArrayOutputStream();
+        PrintStream originalErr = System.err;
+
+        try (PrintStream testErr =
+                     new PrintStream(errorOutput, true, StandardCharsets.UTF_8)) {
+
+            System.setErr(testErr);
+            feature.generateAndDisplayReport();
+
+        } finally {
+            System.setErr(originalErr);
+        }
+
+        String result = errorOutput.toString(StandardCharsets.UTF_8);
+
+        assertTrue(result.contains("Error retrieving continent population data"));
+        assertTrue(result.contains("Test database error"));
+    }
+
 }

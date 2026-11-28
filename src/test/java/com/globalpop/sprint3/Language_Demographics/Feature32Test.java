@@ -3,7 +3,9 @@ package com.globalpop.sprint3.Language_Demographics;
 
 import com.globalpop.model.Language;
 import org.junit.jupiter.api.Test;
-
+import java.sql.SQLException;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
@@ -92,4 +94,94 @@ class Feature32Test {
         assertTrue(output.contains("0"));
         assertTrue(output.contains("0.00%"));
     }
+
+    @Test
+    void testGenerateAndDisplayReportWithEmptyResults() {
+        Feature32 feature = new Feature32() {
+            @Override
+            List<Language> getLanguageReports() {
+                return List.of();
+            }
+        };
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try (PrintStream testOut =
+                     new PrintStream(output, true, StandardCharsets.UTF_8)) {
+
+            System.setOut(testOut);
+            feature.generateAndDisplayReport();
+
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String result = output.toString(StandardCharsets.UTF_8);
+
+        assertTrue(result.contains("FEATURE 32"));
+        assertTrue(result.contains("No language data was found."));
+    }
+
+    @Test
+    void testGenerateAndDisplayReportWithValidResults() {
+        Feature32 feature = new Feature32() {
+            @Override
+            List<Language> getLanguageReports() {
+                return List.of(
+                        new Language("English", 900000000L, 11.23),
+                        new Language("Chinese", 1200000000L, 15.20)
+                );
+            }
+        };
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try (PrintStream testOut =
+                     new PrintStream(output, true, StandardCharsets.UTF_8)) {
+
+            System.setOut(testOut);
+            feature.generateAndDisplayReport();
+
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String result = output.toString(StandardCharsets.UTF_8);
+
+        assertTrue(result.contains("FEATURE 32"));
+        assertTrue(result.contains("English"));
+        assertTrue(result.contains("Chinese"));
+        assertTrue(result.contains("Total languages displayed: 2"));
+    }
+
+    @Test
+    void testGenerateAndDisplayReportHandlesSQLException() {
+        Feature32 feature = new Feature32() {
+            @Override
+            List<Language> getLanguageReports() throws SQLException {
+                throw new SQLException("Test database error");
+            }
+        };
+
+        ByteArrayOutputStream errorOutput = new ByteArrayOutputStream();
+        PrintStream originalErr = System.err;
+
+        try (PrintStream testErr =
+                     new PrintStream(errorOutput, true, StandardCharsets.UTF_8)) {
+
+            System.setErr(testErr);
+            feature.generateAndDisplayReport();
+
+        } finally {
+            System.setErr(originalErr);
+        }
+
+        String result = errorOutput.toString(StandardCharsets.UTF_8);
+
+        assertTrue(result.contains("Error retrieving language speaker data"));
+        assertTrue(result.contains("Test database error"));
+    }
+
 }
