@@ -57,4 +57,52 @@ public class Feature27IT {
         // Print a final confirmation message showing the continent name and formatted total population
         System.out.println("\nIntegration Test Passed: Successfully calculated the population of " + targetContinent + " from the database as " + String.format("%,d", continentPopulation) + "!");
     }
+
+    @Test
+    void testUnknownContinentReturnsZero() {
+
+        long population =
+                feature27.getContinentPopulation("Unknown Continent");
+
+        assertEquals(
+                0L,
+                population,
+                "An unknown continent should have zero population"
+        );
+    }
+
+    @Test
+    void testGenerateAndDisplayReport() {
+
+        java.io.ByteArrayOutputStream output =
+                new java.io.ByteArrayOutputStream();
+
+        java.io.PrintStream originalOut = System.out;
+        java.io.PrintStream originalErr = System.err;
+
+        try (java.io.PrintStream testOut = new java.io.PrintStream(
+                output, true, java.nio.charset.StandardCharsets.UTF_8)) {
+
+            System.setOut(testOut);
+            System.setErr(testOut);
+
+            feature27.generateAndDisplayReport("Asia");
+
+        } finally {
+            System.setOut(originalOut);
+            System.setErr(originalErr);
+        }
+
+        String report = output.toString(
+                java.nio.charset.StandardCharsets.UTF_8
+        );
+
+        assertTrue(report.contains(
+                "REPORT 27: Total Population of Continent: Asia"
+        ));
+
+        assertTrue(report.contains("Asia Population:"));
+    }
+
+
 }

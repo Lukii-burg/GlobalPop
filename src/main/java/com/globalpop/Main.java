@@ -10,6 +10,8 @@ import com.globalpop.sprint3.Language_Demographics.*;
 import com.globalpop.sprint3.General_Population_Totals.*;
 import com.globalpop.sprint3.Urban_vs_Rural_Population.*;
 
+import java.sql.SQLException;
+
 public class Main {
 
     private static final String REGION_NAME = "Southeast Asia";
@@ -26,20 +28,27 @@ public class Main {
 
             System.out.println("Running all connected features...\n");
 
-            for (int featureNumber = 1; featureNumber <= 32; featureNumber++) {
+            for (int featureNumber = 1;
+                 featureNumber <= 32;
+                 featureNumber++) {
+
                 executeFeature(featureNumber);
             }
 
         } else {
 
             for (String arg : args) {
+
                 try {
                     int featureNumber = Integer.parseInt(arg);
                     executeFeature(featureNumber);
 
                 } catch (NumberFormatException e) {
+
                     System.err.println("Invalid argument: " + arg);
-                    System.err.println("Enter a feature number from 1 to 32, or 'all'.");
+                    System.err.println(
+                            "Enter a feature number from 1 to 32, or 'all'."
+                    );
                 }
             }
         }
@@ -49,6 +58,9 @@ public class Main {
         System.out.println("==============================================");
     }
 
+    /**
+     * Executes a feature and handles any runtime or database errors.
+     */
     private static void executeFeature(int featureNumber) {
 
         System.out.println("\n----------------------------------------------");
@@ -59,13 +71,21 @@ public class Main {
             runFeature(featureNumber);
 
         } catch (Exception e) {
-            System.err.println("Error running Feature " + featureNumber);
+
+            System.err.println(
+                    "Error running Feature " + featureNumber
+            );
+
             System.err.println("Details: " + e.getMessage());
             e.printStackTrace();
         }
     }
 
-    private static void runFeature(int featureNumber) {
+    /**
+     * Selects and executes the requested feature.
+     */
+    private static void runFeature(int featureNumber)
+            throws SQLException {
 
         switch (featureNumber) {
 
@@ -200,9 +220,10 @@ public class Main {
                 new Feature32().generateAndDisplayReport();
                 break;
 
-
             default:
-                System.err.println("Unknown feature number: " + featureNumber);
+                System.err.println(
+                        "Unknown feature number: " + featureNumber
+                );
         }
     }
 }
