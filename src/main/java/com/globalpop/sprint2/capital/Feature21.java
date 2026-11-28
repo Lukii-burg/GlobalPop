@@ -16,6 +16,9 @@ public class Feature21 {
     // Hardcoded continent and number of capital cities
     private static final String CONTINENT = "Asia";
     private static final int N = 10;
+    List<CapitalCity> retrieveCapitalCities() throws SQLException {
+        return getTopPopulatedCapitalCities(CONTINENT, N);
+    }
 
     /**
      * Requirement 21:
@@ -27,7 +30,7 @@ public class Feature21 {
         try {
 
             List<CapitalCity> capitalCities =
-                    getTopPopulatedCapitalCities(CONTINENT, N);
+                    retrieveCapitalCities();
 
             displayReport(capitalCities, CONTINENT, N);
 
@@ -113,7 +116,7 @@ public class Feature21 {
     /**
      * Displays the capital city report.
      */
-    private static void displayReport(
+    static void displayReport(
             List<CapitalCity> capitalCities,
             String continent,
             int n) {

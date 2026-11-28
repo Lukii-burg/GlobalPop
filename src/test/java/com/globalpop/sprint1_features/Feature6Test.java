@@ -3,7 +3,10 @@ package com.globalpop.sprint1_features;
 import com.globalpop.model.Country;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-
+import static org.junit.jupiter.api.Assertions.*;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -32,6 +35,19 @@ public class Feature6Test {
         c.setPopulation(population);
         c.setCapital(capital);
         return c;
+    }
+    private String captureOutput(Runnable action) {
+        PrintStream originalOut = System.out;
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+        try (PrintStream testOut = new PrintStream(output, true, StandardCharsets.UTF_8)) {
+            System.setOut(testOut);
+            action.run();
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        return output.toString(StandardCharsets.UTF_8);
     }
 
     @BeforeAll
@@ -84,11 +100,20 @@ public class Feature6Test {
 
     @Test
     void testDisplayReportValid() {
-        System.out.println("\n--- TEST 4: VALID POPULATED LIST ---");
-        System.out.println("Expected Result: Print table with 5 countries in Southeast Asia.");
-        System.out.println("Actual Result  :");
+        String output = captureOutput(
+                () -> feature6.displayReport(
+                        validCountries,
+                        TEST_REGION,
+                        TEST_LIMIT
+                )
+        );
 
-        feature6.displayReport(validCountries, TEST_REGION, TEST_LIMIT);
+        assertTrue(output.contains("TOP 5 POPULATED COUNTRIES"));
+        assertTrue(output.contains("SOUTHEAST ASIA"));
+        assertTrue(output.contains("Indonesia"));
+        assertTrue(output.contains("Myanmar"));
+        assertTrue(output.contains("Countries displayed: 5"));
+        assertTrue(output.contains("Report completed successfully."));
     }
 
     @Test
@@ -98,5 +123,41 @@ public class Feature6Test {
         assertThrows(IllegalArgumentException.class, () -> feature6.getTopNCountriesInRegion(null, 5));
         assertThrows(IllegalArgumentException.class, () -> feature6.getTopNCountriesInRegion("Southeast Asia", 0));
         assertThrows(IllegalArgumentException.class, () -> feature6.getTopNCountriesInRegion("Southeast Asia", -3));
+    }
+    @Test
+    void testDisplayReportNullRegion() {
+        String output = captureOutput(
+                () -> feature6.displayReport(
+                        validCountries,
+                        null,
+                        TEST_LIMIT
+                )
+        );
+
+        assertTrue(output.contains("N/A"));
+        assertTrue(output.contains("Countries displayed: 5"));
+    }
+
+    @Test
+    void testDisplayReportNullCapital() {
+        Country country = createCountry(
+                "TST",
+                "Test Country",
+                "Asia",
+                TEST_REGION,
+                1000000L,
+                null
+        );
+
+        String output = captureOutput(
+                () -> feature6.displayReport(
+                        List.of(country),
+                        TEST_REGION,
+                        1
+                )
+        );
+
+        assertTrue(output.contains("Test Country"));
+        assertTrue(output.contains("N/A"));
     }
 }

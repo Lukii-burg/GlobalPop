@@ -1,38 +1,31 @@
+
 package com.globalpop.sprint2.world;
 
 import com.globalpop.model.City;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
-/**
- * Unit tests for Feature 13.
- * Feature 13 shows the top N populated cities in a continent.
- * These tests make sure the program does not crash when given bad or missing data.
- */
-public class Feature13Test {
+import static org.junit.jupiter.api.Assertions.*;
 
-    static Feature13 feature13;
-    static List<City> validCities;
-    static final String TEST_CONTINENT = "Asia";
-    static final int TEST_LIMIT = 5;
+class Feature13Test {
 
-    /**
-     * Runs once before all tests to set up the Feature13 object and sample city data.
-     */
+    private static Feature13 feature13;
+    private static List<City> validCities;
+
+    private static final String TEST_CONTINENT = "Asia";
+    private static final int TEST_LIMIT = 5;
+
     @BeforeAll
     static void init() {
-        System.out.println("\n******************************************************************");
-        System.out.println("                 RUNNING UNIT TESTS FOR FEATURE 13                ");
-        System.out.println("******************************************************************");
-
         feature13 = new Feature13();
 
-        // Sample test data mimicking the top 5 populated cities in Asia
-        validCities = new ArrayList<>(Arrays.asList(
+        validCities = new ArrayList<>(List.of(
                 new City("Mumbai (Bombay)", "India", "Maharashtra", 10500000),
                 new City("Seoul", "South Korea", "Seoul", 9981619),
                 new City("Shanghai", "China", "Shanghai", 9696300),
@@ -41,59 +34,108 @@ public class Feature13Test {
         ));
     }
 
-    /**
-     * Test 1: Checks what happens if the city list is null.
-     * The program should print a message and not crash.
-     */
+    private String captureOutput(Runnable action) {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try (PrintStream testOut = new PrintStream(
+                output, true, StandardCharsets.UTF_8)) {
+
+            System.setOut(testOut);
+            action.run();
+
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        return output.toString(StandardCharsets.UTF_8);
+    }
+
     @Test
     void testDisplayReportNull() {
-        System.out.println("\n--- TEST 1: NULL INPUT ---");
-        System.out.println("Expected Result: Print 'No cities found for continent: Asia'");
-        System.out.println("Actual Result  :");
+        String output = captureOutput(
+                () -> feature13.displayReport(
+                        null, TEST_CONTINENT, TEST_LIMIT
+                )
+        );
 
-        feature13.displayReport(null, TEST_CONTINENT, TEST_LIMIT);
+        assertTrue(output.contains(
+                "No cities found for continent: Asia"
+        ));
     }
 
-    /**
-     * Test 2: Checks what happens if the city list is empty.
-     * The program should print a message and not crash.
-     */
     @Test
     void testDisplayReportEmpty() {
-        System.out.println("\n--- TEST 2: EMPTY LIST INPUT ---");
-        System.out.println("Expected Result: Print 'No cities found for continent: Asia'");
-        System.out.println("Actual Result  :");
+        String output = captureOutput(
+                () -> feature13.displayReport(
+                        List.of(), TEST_CONTINENT, TEST_LIMIT
+                )
+        );
 
-        List<City> emptyList = new ArrayList<>();
-        feature13.displayReport(emptyList, TEST_CONTINENT, TEST_LIMIT);
+        assertTrue(output.contains(
+                "No cities found for continent: Asia"
+        ));
     }
 
-    /**
-     * Test 3: Checks what happens if there is a null item inside the list.
-     * The program should skip the null item and print the rest.
-     */
     @Test
     void testDisplayReportContainsNull() {
-        System.out.println("\n--- TEST 3: LIST CONTAINS NULL ELEMENT ---");
-        System.out.println("Expected Result: Print table with 5 cities and skip the null item safely.");
-        System.out.println("Actual Result  :");
-
         List<City> citiesWithNull = new ArrayList<>(validCities);
         citiesWithNull.add(null);
 
-        feature13.displayReport(citiesWithNull, TEST_CONTINENT, TEST_LIMIT);
+        String output = captureOutput(
+                () -> feature13.displayReport(
+                        citiesWithNull, TEST_CONTINENT, TEST_LIMIT
+                )
+        );
+
+        assertTrue(output.contains("Mumbai (Bombay)"));
+        assertTrue(output.contains("Karachi"));
+        assertTrue(output.contains("Total cities displayed: 5"));
     }
 
-    /**
-     * Test 4: Checks normal behavior with valid city data.
-     * The program should print a clean ranked table of all 5 cities.
-     */
     @Test
     void testDisplayReportValid() {
-        System.out.println("\n--- TEST 4: VALID POPULATED LIST ---");
-        System.out.println("Expected Result: Print table with top 5 cities in Asia.");
-        System.out.println("Actual Result  :");
+        String output = captureOutput(
+                () -> feature13.displayReport(
+                        validCities, TEST_CONTINENT, TEST_LIMIT
+                )
+        );
 
-        feature13.displayReport(validCities, TEST_CONTINENT, TEST_LIMIT);
+        assertTrue(output.contains("TOP 5 POPULATED CITIES"));
+        assertTrue(output.contains("ASIA"));
+        assertTrue(output.contains("Mumbai (Bombay)"));
+        assertTrue(output.contains("Seoul"));
+        assertTrue(output.contains("Shanghai"));
+        assertTrue(output.contains("Jakarta"));
+        assertTrue(output.contains("Karachi"));
+        assertTrue(output.contains("Total cities displayed: 5"));
+    }
+
+    @Test
+    void testDisplayReportDisplaysCorrectRankings() {
+        String output = captureOutput(
+                () -> feature13.displayReport(
+                        validCities, TEST_CONTINENT, TEST_LIMIT
+                )
+        );
+
+        assertTrue(output.contains("1    Mumbai (Bombay)"));
+        assertTrue(output.contains("2    Seoul"));
+        assertTrue(output.contains("3    Shanghai"));
+        assertTrue(output.contains("4    Jakarta"));
+        assertTrue(output.contains("5    Karachi"));
+    }
+
+    @Test
+    void testDisplayReportDisplaysPopulation() {
+        String output = captureOutput(
+                () -> feature13.displayReport(
+                        validCities, TEST_CONTINENT, TEST_LIMIT
+                )
+        );
+
+        assertTrue(output.contains("10,500,000"));
+        assertTrue(output.contains("9,981,619"));
+        assertTrue(output.contains("9,696,300"));
     }
 }

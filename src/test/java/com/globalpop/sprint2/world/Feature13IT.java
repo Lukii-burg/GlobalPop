@@ -65,4 +65,39 @@ public class Feature13IT {
         System.out.println("Integration Test Passed: Successfully retrieved and sorted top "
                 + cities.size() + " cities in " + continent + "!");
     }
+
+    @Test
+    void testCaseInsensitiveContinentSearch() throws SQLException {
+
+        List<City> cities =
+                feature13.getTopCitiesInContinent("asia", 5);
+
+        assertNotNull(cities);
+        assertFalse(cities.isEmpty());
+
+        assertEquals(5, cities.size());
+
+        for (City city : cities) {
+            assertNotNull(city.getCityName());
+            assertNotNull(city.getCountry());
+        }
+    }
+
+
+    @Test
+    void testLimitControlsNumberOfCities() throws SQLException {
+
+        int limit = 3;
+
+        List<City> cities =
+                feature13.getTopCitiesInContinent("Asia", limit);
+
+        assertNotNull(cities);
+        assertEquals(
+                limit,
+                cities.size(),
+                "The query should return exactly three cities"
+        );
+    }
+
 }

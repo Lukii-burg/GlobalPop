@@ -54,4 +54,45 @@ public class Feature26IT {
         // Print a final confirmation message showing the calculated world population with commas
         System.out.println("\nIntegration Test Passed: Successfully calculated the World Population from the database as " + String.format("%,d", worldPopulation) + "!");
     }
+
+    @Test
+    void testWorldPopulationIsConsistent() {
+
+        long firstResult = feature26.getWorldPopulation();
+        long secondResult = feature26.getWorldPopulation();
+
+        assertTrue(firstResult > 0);
+        assertEquals(firstResult, secondResult);
+    }
+
+    @Test
+    void testGenerateAndDisplayReport() {
+
+        java.io.ByteArrayOutputStream output =
+                new java.io.ByteArrayOutputStream();
+
+        java.io.PrintStream originalOut = System.out;
+        java.io.PrintStream originalErr = System.err;
+
+        try (java.io.PrintStream testOut = new java.io.PrintStream(
+                output, true, java.nio.charset.StandardCharsets.UTF_8)) {
+
+            System.setOut(testOut);
+            System.setErr(testOut);
+
+            feature26.generateAndDisplayReport();
+
+        } finally {
+            System.setOut(originalOut);
+            System.setErr(originalErr);
+        }
+
+        String report = output.toString(
+                java.nio.charset.StandardCharsets.UTF_8
+        );
+
+        assertTrue(report.contains("REPORT 26: Total Population of the World"));
+        assertTrue(report.contains("World Population:"));
+    }
+
 }

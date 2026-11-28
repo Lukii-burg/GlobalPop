@@ -99,15 +99,15 @@ public class Feature5 {
     /**
      * Displays Feature 5 report.
      */
-    private void displayReport(
+
+    void displayReport(
             String continent,
             List<Country> countries,
             int limit
     ) {
-
         System.out.println("\n==============================================================");
         System.out.println("REPORT 5: TOP " + limit + " POPULATED COUNTRIES IN "
-                + continent.toUpperCase());
+                + (continent == null ? "N/A" : continent.toUpperCase()));
         System.out.println("==============================================================");
 
         System.out.printf(
@@ -119,13 +119,13 @@ public class Feature5 {
                 "----------------------------------------------------------------------------------------------------------------"
         );
 
-        if (countries.isEmpty()) {
+        if (countries == null || countries.isEmpty()) {
             System.out.println("No countries found for continent: " + continent);
         } else {
-
-            int rank = 1;
-
             for (Country country : countries) {
+                if (country == null) {
+                    continue;
+                }
 
                 String capital = country.getCapital();
 
@@ -142,15 +142,16 @@ public class Feature5 {
                         country.getPopulation(),
                         capital
                 );
-
-                rank++;
             }
         }
 
         System.out.println(
                 "----------------------------------------------------------------------------------------------------------------"
         );
-        System.out.println("Countries displayed: " + countries.size());
+        System.out.println("Countries displayed: " +
+                (countries == null ? 0 :
+                        countries.stream().filter(country -> country != null).count()));
         System.out.println("Feature 5 completed.\n");
     }
+
 }

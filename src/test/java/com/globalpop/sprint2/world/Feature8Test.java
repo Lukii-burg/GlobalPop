@@ -1,98 +1,158 @@
+
 package com.globalpop.sprint2.world;
 
 import com.globalpop.model.City;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
-/**
- * Unit tests for Feature 8.
- * Feature 8 shows all cities in a continent, sorted from largest to smallest population.
- * These tests make sure the program does not crash when given bad or missing data.
- */
-public class Feature8Test {
+import static org.junit.jupiter.api.Assertions.*;
 
-    static Feature8 feature8;
-    static List<City> validCities;
-    static final String TEST_CONTINENT = "Asia";
+class Feature8Test {
 
-    /**
-     * Runs once before all tests to set up the Feature8 object and sample city data.
-     */
+    private static Feature8 feature8;
+    private static List<City> validCities;
+
+    private static final String TEST_CONTINENT = "Asia";
+
     @BeforeAll
     static void init() {
-        System.out.println("\n******************************************************************");
-        System.out.println("                 RUNNING UNIT TESTS FOR FEATURE 8                 ");
-        System.out.println("******************************************************************");
 
         feature8 = new Feature8();
 
-        // Sample test data mimicking top cities in Asia
-        validCities = new ArrayList<>(Arrays.asList(
-                new City("Mumbai (Bombay)", "India", "Maharashtra", 10500000),
-                new City("Seoul", "South Korea", "Seoul", 9981619),
-                new City("Shanghai", "China", "Shanghai", 9696300),
-                new City("Jakarta", "Indonesia", "Jakarta Raya", 9604900),
-                new City("Karachi", "Pakistan", "Sindh", 9269265)
+        validCities = new ArrayList<>(List.of(
+                new City("Mumbai (Bombay)", "India",
+                        "Maharashtra", 10500000),
+                new City("Seoul", "South Korea",
+                        "Seoul", 9981619),
+                new City("Shanghai", "China",
+                        "Shanghai", 9696300),
+                new City("Jakarta", "Indonesia",
+                        "Jakarta Raya", 9604900),
+                new City("Karachi", "Pakistan",
+                        "Sindh", 9269265)
         ));
     }
 
     /**
-     * Test 1: Checks what happens if the city list is null.
-     * The program should print a message and not crash.
+     * Captures console output for testing.
      */
+    private String captureOutput(Runnable action) {
+
+        ByteArrayOutputStream output =
+                new ByteArrayOutputStream();
+
+        PrintStream originalOut = System.out;
+
+        try (PrintStream testOut = new PrintStream(
+                output, true, StandardCharsets.UTF_8)) {
+
+            System.setOut(testOut);
+            action.run();
+
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        return output.toString(StandardCharsets.UTF_8);
+    }
+
     @Test
     void testDisplayReportNull() {
-        System.out.println("\n--- TEST 1: NULL INPUT ---");
-        System.out.println("Expected Result: Print 'No cities found for continent: \"Asia\"'");
-        System.out.println("Actual Result  :");
 
-        feature8.displayReport(null, TEST_CONTINENT);
+        String output = captureOutput(
+                () -> feature8.displayReport(null, TEST_CONTINENT)
+        );
+
+        assertTrue(output.contains(
+                "No cities found for continent: \"Asia\""
+        ));
     }
 
-    /**
-     * Test 2: Checks what happens if the city list is empty.
-     * The program should print a message and not crash.
-     */
     @Test
     void testDisplayReportEmpty() {
-        System.out.println("\n--- TEST 2: EMPTY LIST INPUT ---");
-        System.out.println("Expected Result: Print 'No cities found for continent: \"Asia\"'");
-        System.out.println("Actual Result  :");
 
-        List<City> emptyList = new ArrayList<>();
-        feature8.displayReport(emptyList, TEST_CONTINENT);
+        String output = captureOutput(
+                () -> feature8.displayReport(
+                        List.of(), TEST_CONTINENT
+                )
+        );
+
+        assertTrue(output.contains(
+                "No cities found for continent: \"Asia\""
+        ));
     }
 
-    /**
-     * Test 3: Checks what happens if there is a null item inside the list.
-     * The program should skip the null item and print the rest.
-     */
     @Test
     void testDisplayReportContainsNull() {
-        System.out.println("\n--- TEST 3: LIST CONTAINS NULL ELEMENT ---");
-        System.out.println("Expected Result: Print table with 5 cities and skip the null item safely.");
-        System.out.println("Actual Result  :");
 
-        List<City> citiesWithNull = new ArrayList<>(validCities);
+        List<City> citiesWithNull =
+                new ArrayList<>(validCities);
+
         citiesWithNull.add(null);
 
-        feature8.displayReport(citiesWithNull, TEST_CONTINENT);
+        String output = captureOutput(
+                () -> feature8.displayReport(
+                        citiesWithNull, TEST_CONTINENT
+                )
+        );
+
+        assertTrue(output.contains("Mumbai (Bombay)"));
+        assertTrue(output.contains("Karachi"));
     }
 
-    /**
-     * Test 4: Checks normal behavior with valid city data.
-     * The program should print a clean table of all 5 cities.
-     */
     @Test
     void testDisplayReportValid() {
-        System.out.println("\n--- TEST 4: VALID POPULATED LIST ---");
-        System.out.println("Expected Result: Print table with 5 cities in Asia.");
-        System.out.println("Actual Result  :");
 
-        feature8.displayReport(validCities, TEST_CONTINENT);
+        String output = captureOutput(
+                () -> feature8.displayReport(
+                        validCities, TEST_CONTINENT
+                )
+        );
+
+        assertTrue(output.contains("Report 8"));
+        assertTrue(output.contains("ASIA"));
+        assertTrue(output.contains("Mumbai (Bombay)"));
+        assertTrue(output.contains("Seoul"));
+        assertTrue(output.contains("Shanghai"));
+        assertTrue(output.contains("Jakarta"));
+        assertTrue(output.contains("Karachi"));
+    }
+
+    @Test
+    void testDisplayReportContainsPopulationValues() {
+
+        String output = captureOutput(
+                () -> feature8.displayReport(
+                        validCities, TEST_CONTINENT
+                )
+        );
+
+        assertTrue(output.contains("10,500,000"));
+        assertTrue(output.contains("9,981,619"));
+        assertTrue(output.contains("9,696,300"));
+    }
+
+    @Test
+    void testGetCitiesInContinentRejectsNull() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> feature8.getCitiesInContinent(null)
+        );
+    }
+
+    @Test
+    void testGetCitiesInContinentRejectsBlank() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> feature8.getCitiesInContinent("   ")
+        );
     }
 }

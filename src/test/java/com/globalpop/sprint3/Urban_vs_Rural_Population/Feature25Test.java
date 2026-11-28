@@ -4,10 +4,14 @@ package com.globalpop.sprint3.Urban_vs_Rural_Population;
 import com.globalpop.model.PopulationLivingInVsOutOfCities;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Unit tests for Feature 25.
@@ -95,4 +99,94 @@ public class Feature25Test {
 
         feature25.displayReport(validReports);
     }
+
+    @Test
+    void testGenerateAndDisplayReportWithValidResults() {
+
+        Feature25 feature = new Feature25() {
+            @Override
+            public List<PopulationLivingInVsOutOfCities> getPopulationReports() {
+                return List.of(
+                        new PopulationLivingInVsOutOfCities(
+                                "Myanmar", 50000000L, 10000000L, 40000000L),
+                        new PopulationLivingInVsOutOfCities(
+                                "Thailand", 70000000L, 30000000L, 40000000L)
+                );
+            }
+        };
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try (PrintStream testOut =
+                     new PrintStream(output, true, StandardCharsets.UTF_8)) {
+            System.setOut(testOut);
+            feature.generateAndDisplayReport();
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String result = output.toString(StandardCharsets.UTF_8);
+
+        assertTrue(result.contains("Feature 25"));
+        assertTrue(result.contains("Myanmar"));
+        assertTrue(result.contains("Thailand"));
+        assertTrue(result.contains("Total countries displayed: 2"));
+    }
+
+    @Test
+    void testGenerateAndDisplayReportWithEmptyResults() {
+
+        Feature25 feature = new Feature25() {
+            @Override
+            public List<PopulationLivingInVsOutOfCities> getPopulationReports() {
+                return List.of();
+            }
+        };
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try (PrintStream testOut =
+                     new PrintStream(output, true, StandardCharsets.UTF_8)) {
+            System.setOut(testOut);
+            feature.generateAndDisplayReport();
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String result = output.toString(StandardCharsets.UTF_8);
+
+        assertTrue(result.contains("Feature 25"));
+        assertTrue(result.contains("No country population data was found."));
+    }
+
+    @Test
+    void testGenerateAndDisplayReportHandlesSQLException() {
+
+        Feature25 feature = new Feature25() {
+            @Override
+            public List<PopulationLivingInVsOutOfCities> getPopulationReports()
+                    throws SQLException {
+                throw new SQLException("Test database error");
+            }
+        };
+
+        ByteArrayOutputStream errorOutput = new ByteArrayOutputStream();
+        PrintStream originalErr = System.err;
+
+        try (PrintStream testErr =
+                     new PrintStream(errorOutput, true, StandardCharsets.UTF_8)) {
+            System.setErr(testErr);
+            feature.generateAndDisplayReport();
+        } finally {
+            System.setErr(originalErr);
+        }
+
+        String result = errorOutput.toString(StandardCharsets.UTF_8);
+
+        assertTrue(result.contains("Error retrieving country population data"));
+        assertTrue(result.contains("Test database error"));
+    }
+
 }

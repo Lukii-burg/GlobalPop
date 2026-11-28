@@ -18,7 +18,6 @@ import java.util.List;
  */
 public class Feature2 {
 
-    // Hard-coded input: change this value when required.
     private static final String CONTINENT = "Asia";
 
     public void run() {
@@ -64,7 +63,6 @@ public class Feature2 {
             statement.setString(1, continent);
 
             try (ResultSet resultSet = statement.executeQuery()) {
-
                 while (resultSet.next()) {
                     Country country = new Country(
                             resultSet.getString("Code"),
@@ -85,11 +83,15 @@ public class Feature2 {
 
     /**
      * Displays Feature 2 report.
+     * Package-private so unit tests in this package can test the report.
      */
-    private void displayReport(String continent, List<Country> countries) {
+    void displayReport(String continent, List<Country> countries) {
+
+        String displayContinent =
+                continent == null ? "N/A" : continent.toUpperCase();
 
         System.out.println("\n==============================================================");
-        System.out.println("REPORT 2: ALL COUNTRIES IN " + continent.toUpperCase());
+        System.out.println("REPORT 2: ALL COUNTRIES IN " + displayContinent);
         System.out.println("ORDERED BY POPULATION: LARGEST TO SMALLEST");
         System.out.println("==============================================================");
 
@@ -102,10 +104,16 @@ public class Feature2 {
                 "----------------------------------------------------------------------------------------------------------------"
         );
 
-        if (countries.isEmpty()) {
+        if (countries == null || countries.isEmpty()) {
             System.out.println("No countries found for continent: " + continent);
         } else {
+            int printedCount = 0;
+
             for (Country country : countries) {
+
+                if (country == null) {
+                    continue;
+                }
 
                 String capital = country.getCapital();
 
@@ -122,13 +130,21 @@ public class Feature2 {
                         country.getPopulation(),
                         capital
                 );
+
+                printedCount++;
             }
+
+            System.out.println("Countries displayed: " + printedCount);
         }
 
         System.out.println(
                 "----------------------------------------------------------------------------------------------------------------"
         );
-        System.out.println("Total Countries: " + countries.size());
+        System.out.println(
+                "Total Countries: " +
+                        (countries == null ? 0 :
+                                countries.stream().filter(country -> country != null).count())
+        );
         System.out.println("Feature 2 completed.\n");
     }
 }
