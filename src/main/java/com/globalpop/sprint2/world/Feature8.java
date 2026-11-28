@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class Feature8 {
 
@@ -104,7 +105,7 @@ public class Feature8 {
         System.out.printf(
                 "Report 8: CITIES IN CONTINENT: %s "
                         + "(LARGEST TO SMALLEST POPULATION)%n",
-                continent != null ? continent.toUpperCase() : "N/A"
+                continent != null ? continent.toUpperCase(Locale.ROOT) : "N/A"
         );
 
         System.out.println(

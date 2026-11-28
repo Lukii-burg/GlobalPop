@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Feature 22: Displays the top N populated capital cities in a specified region.
@@ -133,7 +134,7 @@ public class Feature22 {
         System.out.printf(
                 "Report 22: TOP %d POPULATED CAPITAL CITIES IN REGION: %s%n",
                 limit,
-                region != null ? region.toUpperCase() : "N/A"
+                region != null ? region.toUpperCase(Locale.ROOT) : "N/A"
         );
 
         System.out.println(

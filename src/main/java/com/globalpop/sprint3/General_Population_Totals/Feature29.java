@@ -7,11 +7,13 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Locale;
 
 public class Feature29 {
 
     // Hardcoded country code
     private static final String COUNTRY_CODE = "MMR";
+    private static final String REPORT_FORMAT = "%-20s : %s%n";
 
     /**
      * Requirement 29:
@@ -64,7 +66,7 @@ public class Feature29 {
         ) {
 
             statement.setString(
-                    1, countryCode.toUpperCase()
+                    1, countryCode.toUpperCase(Locale.ROOT)
             );
 
             try (
@@ -89,31 +91,32 @@ public class Feature29 {
                 if (resultSet.next()) {
 
                     System.out.printf(
-                            "%-20s : %s%n",
+                            REPORT_FORMAT,
                             "Country Code",
                             resultSet.getString("Code")
                     );
 
+
                     System.out.printf(
-                            "%-20s : %s%n",
+                            REPORT_FORMAT,
                             "Country Name",
                             resultSet.getString("Name")
                     );
 
                     System.out.printf(
-                            "%-20s : %s%n",
-                            "Continent",
+                            REPORT_FORMAT,
+                            "Country Continent",
                             resultSet.getString("Continent")
                     );
 
                     System.out.printf(
-                            "%-20s : %s%n",
+                            REPORT_FORMAT,
                             "Region",
                             resultSet.getString("Region")
                     );
 
                     System.out.printf(
-                            "%-20s : %,d%n",
+                            REPORT_FORMAT,
                             "Total Population",
                             resultSet.getLong("Population")
                     );

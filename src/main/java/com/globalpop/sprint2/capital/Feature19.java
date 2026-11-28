@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Feature 19: Displays all capital cities in a region, ordered by population.
@@ -90,7 +91,7 @@ public class Feature19 {
 
         System.out.println("\n==========================================================================");
         System.out.printf("Report 19: CAPITAL CITIES IN REGION: %s%n",
-                region != null ? region.toUpperCase() : "N/A");
+                region != null ? region.toUpperCase(Locale.ROOT) : "N/A");
         System.out.println("Ordered by population: Largest to Smallest");
         System.out.println("==========================================================================");
         System.out.printf("%-30s | %-25s | %-15s%n",

@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class Feature16 {
 
@@ -93,7 +94,7 @@ public class Feature16 {
         System.out.println("\n==========================================================================================");
         System.out.printf("Report 16: TOP %d POPULATED CITIES IN DISTRICT: %s%n",
                 limit,
-                district != null ? district.toUpperCase() : "N/A");
+                district != null ? district.toUpperCase(Locale.ROOT) : "N/A");
         System.out.println("==========================================================================================");
         System.out.printf("%-25s | %-25s | %-20s | %-15s%n", "City", "Country", "District", "Population");
         System.out.println("------------------------------------------------------------------------------------------");

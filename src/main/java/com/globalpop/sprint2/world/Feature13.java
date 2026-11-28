@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Feature 13: Displays the top N populated cities in a continent.
@@ -92,7 +93,7 @@ public class Feature13 {
 
         System.out.println("\n==========================================================================================");
         System.out.printf("Report 13: TOP %d POPULATED CITIES IN CONTINENT: %s%n",
-                limit, continent != null ? continent.toUpperCase() : "N/A");
+                limit, continent != null ? continent.toUpperCase(Locale.ROOT) : "N/A");
         System.out.println("==========================================================================================");
         System.out.printf("%-25s | %-25s | %-20s | %15s%n",
                 "City", "Country", "District", "Population");

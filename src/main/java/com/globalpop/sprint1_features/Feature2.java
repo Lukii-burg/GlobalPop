@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Feature 2:
@@ -88,7 +89,7 @@ public class Feature2 {
     void displayReport(String continent, List<Country> countries) {
 
         String displayContinent =
-                continent == null ? "N/A" : continent.toUpperCase();
+                continent == null ? "N/A" : continent.toUpperCase(Locale.ROOT);
 
         System.out.println("\n==============================================================");
         System.out.println("REPORT 2: ALL COUNTRIES IN " + displayContinent);

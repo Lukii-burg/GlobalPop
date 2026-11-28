@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class Feature18 {
 
@@ -79,7 +80,7 @@ public class Feature18 {
 
         System.out.println("\n==========================================================================");
         System.out.printf("Report 18: CAPITAL CITIES IN CONTINENT: %s%n",
-                continent.toUpperCase());
+                continent.toUpperCase(Locale.ROOT));
         System.out.println("Ordered by population: Largest to Smallest");
         System.out.println("==========================================================================");
         System.out.printf("%-30s | %-25s | %-15s%n",
