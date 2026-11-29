@@ -8,12 +8,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+
 /**
  * This class tests the code for Feature 14.
  * Feature 14 shows the top N populated cities in a region.
  * These tests ensure the program does not crash when there are mistakes in the data.
  */
-public class Feature14Test {
+class Feature14Test {
 
     // A Feature14 object is created here to test the methods.
     static Feature14 feature14;
@@ -55,7 +57,7 @@ public class Feature14Test {
         System.out.println("Actual Result  :");
 
         // 'null' is passed directly instead of a real list.
-        feature14.printCityReport(null);
+        assertDoesNotThrow(() -> feature14.printCityReport(null));
     }
 
     /**
@@ -72,7 +74,7 @@ public class Feature14Test {
         List<City> cities = new ArrayList<>();
 
         // The empty list is passed to the method.
-        feature14.printCityReport(cities);
+        assertDoesNotThrow(() -> feature14.printCityReport(cities));
     }
 
     /**
@@ -90,7 +92,7 @@ public class Feature14Test {
         citiesWithNull.add(null);
 
         // This mixed list is passed to the method to verify it does not crash.
-        feature14.printCityReport(citiesWithNull);
+        assertDoesNotThrow(() -> feature14.printCityReport(citiesWithNull));
     }
 
     /**
@@ -104,6 +106,6 @@ public class Feature14Test {
         System.out.println("Actual Result  :");
 
         // The reusable valid list is passed directly to the method.
-        feature14.printCityReport(validCities);
+        assertDoesNotThrow(() -> feature14.printCityReport(validCities));
     }
 }

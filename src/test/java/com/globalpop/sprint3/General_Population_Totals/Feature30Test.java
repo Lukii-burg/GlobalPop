@@ -4,12 +4,14 @@ import com.globalpop.model.GeneralPopulationLookups;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+
 /**
  * Unit tests for Feature 30.
  * Feature 30 shows the total population of a district in a country.
  * These tests make sure the program does not crash when given bad or missing data.
  */
-public class Feature30Test {
+class Feature30Test {
 
     static Feature30 feature30;
     static GeneralPopulationLookups validReport;
@@ -37,7 +39,7 @@ public class Feature30Test {
         System.out.println("Expected Result: Print 'No population data found for this district.'");
         System.out.println("Actual Result  :");
 
-        feature30.displayReport(null);
+        assertDoesNotThrow(() -> feature30.displayReport(null));
     }
 
     /**
@@ -51,7 +53,7 @@ public class Feature30Test {
         System.out.println("Actual Result  :");
 
         GeneralPopulationLookups reportWithNullName = new GeneralPopulationLookups(null, 500000L);
-        feature30.displayReport(reportWithNullName);
+        assertDoesNotThrow(() -> feature30.displayReport(reportWithNullName));
     }
 
     /**
@@ -64,6 +66,6 @@ public class Feature30Test {
         System.out.println("Expected Result: Print District Population Report for California (United States).");
         System.out.println("Actual Result  :");
 
-        feature30.displayReport(validReport);
+        assertDoesNotThrow(() -> feature30.displayReport(validReport));
     }
 }

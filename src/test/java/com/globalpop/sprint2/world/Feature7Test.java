@@ -8,12 +8,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+
 /**
  * This class tests the code for Feature 7.
  * Feature 7 shows all cities in the world from largest population to smallest.
  * These tests ensure the program does not crash when there are mistakes in the data.
  */
-public class Feature7Test {
+class Feature7Test {
 
     // A Feature7 object is created here to test the methods.
     static Feature7 feature7;
@@ -55,7 +57,7 @@ public class Feature7Test {
         System.out.println("Actual Result  :");
 
         // 'null' is passed directly instead of a real list.
-        feature7.printCityReport(null);
+        assertDoesNotThrow(() -> feature7.printCityReport(null));
     }
 
     /**
@@ -72,7 +74,7 @@ public class Feature7Test {
         List<City> cities = new ArrayList<>();
 
         // The empty list is passed to the method.
-        feature7.printCityReport(cities);
+        assertDoesNotThrow(() -> feature7.printCityReport(cities));
     }
 
     /**
@@ -90,7 +92,7 @@ public class Feature7Test {
         citiesWithNull.add(null);
 
         // This mixed list is passed to the method to verify it does not crash.
-        feature7.printCityReport(citiesWithNull);
+        assertDoesNotThrow(() -> feature7.printCityReport(citiesWithNull));
     }
 
     /**
@@ -104,6 +106,6 @@ public class Feature7Test {
         System.out.println("Actual Result  :");
 
         // The reusable valid list is passed directly to the method.
-        feature7.printCityReport(validCities);
+        assertDoesNotThrow(() -> feature7.printCityReport(validCities));
     }
 }

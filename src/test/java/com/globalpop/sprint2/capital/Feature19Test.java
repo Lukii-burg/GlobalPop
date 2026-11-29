@@ -8,12 +8,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+
 /**
  * Unit tests for Feature 19.
  * Feature 19 shows all capital cities in a region, sorted from largest to smallest population.
  * These tests make sure the program does not crash when given bad or missing data.
  */
-public class Feature19Test {
+class Feature19Test {
 
     static Feature19 feature19;
     static List<CapitalCity> validCapitalCities;
@@ -50,7 +52,7 @@ public class Feature19Test {
         System.out.println("Expected Result: Print 'No capital cities found for region: Southeast Asia'");
         System.out.println("Actual Result  :");
 
-        feature19.displayReport(null, TEST_REGION);
+        assertDoesNotThrow(() -> feature19.displayReport(null, TEST_REGION));
     }
 
     /**
@@ -64,7 +66,7 @@ public class Feature19Test {
         System.out.println("Actual Result  :");
 
         List<CapitalCity> emptyList = new ArrayList<>();
-        feature19.displayReport(emptyList, TEST_REGION);
+        assertDoesNotThrow(() -> feature19.displayReport(emptyList, TEST_REGION));
     }
 
     /**
@@ -80,7 +82,7 @@ public class Feature19Test {
         List<CapitalCity> capitalCitiesWithNull = new ArrayList<>(validCapitalCities);
         capitalCitiesWithNull.add(null);
 
-        feature19.displayReport(capitalCitiesWithNull, TEST_REGION);
+        assertDoesNotThrow(() -> feature19.displayReport(capitalCitiesWithNull, TEST_REGION));
     }
 
     /**
@@ -93,12 +95,12 @@ public class Feature19Test {
         System.out.println("Expected Result: Print table with 5 capital cities in Southeast Asia.");
         System.out.println("Actual Result  :");
 
-        feature19.displayReport(validCapitalCities, TEST_REGION);
+        assertDoesNotThrow(() -> feature19.displayReport(validCapitalCities, TEST_REGION));
     }
 
     @Test
     void testDisplayReportWithNullRegion() {
-        feature19.displayReport(validCapitalCities, null);
+        assertDoesNotThrow(() -> feature19.displayReport(validCapitalCities, null));
     }
 
 }

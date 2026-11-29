@@ -4,10 +4,16 @@ import com.globalpop.model.City;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Feature11IT {
 
@@ -62,8 +68,7 @@ class Feature11IT {
         assertFalse(cities.isEmpty());
 
         assertTrue(cities.stream().allMatch(
-                city -> city.getDistrict()
-                        .equalsIgnoreCase("california")
+                city -> "california".equalsIgnoreCase(city.getDistrict())
         ));
     }
 
@@ -97,15 +102,12 @@ class Feature11IT {
     @DisplayName("Should run and display the district report")
     void testRunDisplaysDistrictReport() {
 
-        java.io.ByteArrayOutputStream output =
-                new java.io.ByteArrayOutputStream();
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        PrintStream originalErr = System.err;
 
-        java.io.PrintStream originalOut = System.out;
-        java.io.PrintStream originalErr = System.err;
-
-        try (java.io.PrintStream testOut =
-                     new java.io.PrintStream(output, true,
-                             java.nio.charset.StandardCharsets.UTF_8)) {
+        try (PrintStream testOut =
+                     new PrintStream(output, true, StandardCharsets.UTF_8)) {
 
             System.setOut(testOut);
             System.setErr(testOut);
@@ -117,9 +119,7 @@ class Feature11IT {
             System.setErr(originalErr);
         }
 
-        String report = output.toString(
-                java.nio.charset.StandardCharsets.UTF_8
-        );
+        String report = output.toString(StandardCharsets.UTF_8);
 
         assertTrue(report.contains("Feature 11"));
         assertTrue(report.contains("Selected district: California"));

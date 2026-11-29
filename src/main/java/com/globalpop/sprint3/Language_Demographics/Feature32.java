@@ -150,4 +150,3 @@ public class Feature32 {
         System.out.printf("Total languages displayed: %d%n", reports.size());
     }
 }
-

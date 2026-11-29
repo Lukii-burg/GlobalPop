@@ -8,12 +8,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+
 /**
  * This class tests the code for Feature 20.
  * Feature 20 shows the top N populated capital cities in the world.
  * These tests ensure the program does not crash when there are mistakes in the data.
  */
-public class Feature20Test {
+class Feature20Test {
 
     // A Feature20 object is created here to test the methods.
     static Feature20 feature20;
@@ -55,7 +57,7 @@ public class Feature20Test {
         System.out.println("Actual Result  :");
 
         // 'null' is passed directly instead of a real list.
-        feature20.printCapitalCityReport(null);
+        assertDoesNotThrow(() -> feature20.printCapitalCityReport(null));
     }
 
     /**
@@ -72,7 +74,7 @@ public class Feature20Test {
         List<CapitalCity> capitalCities = new ArrayList<>();
 
         // The empty list is passed to the method.
-        feature20.printCapitalCityReport(capitalCities);
+        assertDoesNotThrow(() -> feature20.printCapitalCityReport(capitalCities));
     }
 
     /**
@@ -90,7 +92,7 @@ public class Feature20Test {
         capitalCitiesWithNull.add(null);
 
         // This mixed list is passed to the method to verify it does not crash.
-        feature20.printCapitalCityReport(capitalCitiesWithNull);
+        assertDoesNotThrow(() -> feature20.printCapitalCityReport(capitalCitiesWithNull));
     }
 
     /**
@@ -104,6 +106,6 @@ public class Feature20Test {
         System.out.println("Actual Result  :");
 
         // The reusable valid list is passed directly to the method.
-        feature20.printCapitalCityReport(validCapitalCities);
+        assertDoesNotThrow(() -> feature20.printCapitalCityReport(validCapitalCities));
     }
 }

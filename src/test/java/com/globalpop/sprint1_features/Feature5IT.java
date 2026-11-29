@@ -72,8 +72,7 @@ class Feature5IT {
         assertFalse(countries.isEmpty());
 
         assertTrue(countries.stream().allMatch(
-                country -> country.getContinent()
-                        .equalsIgnoreCase("asia")
+                country -> "asia".equalsIgnoreCase(country.getContinent())
         ));
     }
 }

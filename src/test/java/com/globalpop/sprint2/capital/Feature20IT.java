@@ -4,16 +4,22 @@ import com.globalpop.model.CapitalCity;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * This class runs integration tests for Feature 20.
  * It connects to the live MySQL database in Docker to check if the SQL query
  * finds the top N most populated capital cities in the world.
  */
-public class Feature20IT {
+class Feature20IT {
 
     // Stores the Feature20 object used to run the database methods during testing
     static Feature20 feature20;
@@ -72,21 +78,17 @@ public class Feature20IT {
 
         // Print a final confirmation message showing the number of capital cities returned
         System.out.println("\nIntegration Test Passed: Successfully retrieved and sorted the top " + capitalCities.size() + " capital cities in the world from the database!");
-
     }
-
 
     @Test
     void testGenerateAndDisplayReportEndToEnd() {
         int limit = 5;
 
-        java.io.ByteArrayOutputStream output =
-                new java.io.ByteArrayOutputStream();
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
 
-        java.io.PrintStream originalOut = System.out;
-
-        try {
-            System.setOut(new java.io.PrintStream(output));
+        try (PrintStream testOut = new PrintStream(output, true, StandardCharsets.UTF_8)) {
+            System.setOut(testOut);
 
             feature20.generateAndDisplayReport(limit);
 
@@ -94,7 +96,7 @@ public class Feature20IT {
             System.setOut(originalOut);
         }
 
-        String report = output.toString();
+        String report = output.toString(StandardCharsets.UTF_8);
 
         assertTrue(
                 report.contains("REPORT 20: Top 5 Populated Capital Cities in the World"),

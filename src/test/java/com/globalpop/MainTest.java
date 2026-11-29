@@ -20,7 +20,6 @@ class MainTest {
                      new PrintStream(errorOutput, true, StandardCharsets.UTF_8)) {
 
             System.setErr(testErr);
-
             Main.main(new String[]{"abc"});
 
         } finally {

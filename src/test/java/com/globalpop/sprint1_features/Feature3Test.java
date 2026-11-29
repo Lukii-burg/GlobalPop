@@ -7,12 +7,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+
 /**
  * Unit tests for Feature 3:
  * Displays all countries in a specified region, ordered by population (largest to smallest).
  * Ensures displayReport handles null, empty, and valid data safely without crashing.
  */
-public class Feature3Test {
+class Feature3Test {
 
     static List<Feature3.Country> validCountries;
     static final String TEST_REGION = "Southeast Asia";
@@ -38,7 +40,7 @@ public class Feature3Test {
         System.out.println("Expected Result: Print 'No records found for the specified region.'");
         System.out.println("Actual Result  :");
 
-        Feature3.displayReport(TEST_REGION, null);
+        assertDoesNotThrow(() -> Feature3.displayReport(TEST_REGION, null));
     }
 
     @Test
@@ -48,7 +50,7 @@ public class Feature3Test {
         System.out.println("Actual Result  :");
 
         List<Feature3.Country> emptyList = new ArrayList<>();
-        Feature3.displayReport(TEST_REGION, emptyList);
+        assertDoesNotThrow(() -> Feature3.displayReport(TEST_REGION, emptyList));
     }
 
     @Test
@@ -60,7 +62,7 @@ public class Feature3Test {
         List<Feature3.Country> countriesWithNull = new ArrayList<>(validCountries);
         countriesWithNull.add(null);
 
-        Feature3.displayReport(TEST_REGION, countriesWithNull);
+        assertDoesNotThrow(() -> Feature3.displayReport(TEST_REGION, countriesWithNull));
     }
 
     @Test
@@ -69,6 +71,6 @@ public class Feature3Test {
         System.out.println("Expected Result: Print table with 5 countries in Southeast Asia.");
         System.out.println("Actual Result  :");
 
-        Feature3.displayReport(TEST_REGION, validCountries);
+        assertDoesNotThrow(() -> Feature3.displayReport(TEST_REGION, validCountries));
     }
 }

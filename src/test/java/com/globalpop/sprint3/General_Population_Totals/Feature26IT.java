@@ -3,14 +3,19 @@ package com.globalpop.sprint3.General_Population_Totals;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * This class runs integration tests for Feature 26.
  * It connects to the live MySQL database in Docker to check if the SQL SUM query
  * adds up the populations of all countries to get the total world population.
  */
-public class Feature26IT {
+class Feature26IT {
 
     // Stores the Feature26 object used to run the database methods during testing
     static Feature26 feature26;
@@ -68,14 +73,12 @@ public class Feature26IT {
     @Test
     void testGenerateAndDisplayReport() {
 
-        java.io.ByteArrayOutputStream output =
-                new java.io.ByteArrayOutputStream();
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        PrintStream originalErr = System.err;
 
-        java.io.PrintStream originalOut = System.out;
-        java.io.PrintStream originalErr = System.err;
-
-        try (java.io.PrintStream testOut = new java.io.PrintStream(
-                output, true, java.nio.charset.StandardCharsets.UTF_8)) {
+        try (PrintStream testOut = new PrintStream(
+                output, true, StandardCharsets.UTF_8)) {
 
             System.setOut(testOut);
             System.setErr(testOut);
@@ -87,9 +90,7 @@ public class Feature26IT {
             System.setErr(originalErr);
         }
 
-        String report = output.toString(
-                java.nio.charset.StandardCharsets.UTF_8
-        );
+        String report = output.toString(StandardCharsets.UTF_8);
 
         assertTrue(report.contains("REPORT 26: Total Population of the World"));
         assertTrue(report.contains("World Population:"));

@@ -8,12 +8,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+
 /**
  * This class tests the code for Feature 1.
  * Feature 1 shows all countries in the world from largest population to smallest.
  * These tests ensure the program does not crash when there are mistakes in the data.
  */
-public class Feature1Test {
+class Feature1Test {
 
     // A Feature1 object is created here to test the methods.
     static Feature1 feature1;
@@ -55,7 +57,7 @@ public class Feature1Test {
         System.out.println("Actual Result  :");
 
         // 'null' is passed directly instead of a real list.
-        feature1.printCountryReport(null);
+        assertDoesNotThrow(() -> feature1.printCountryReport(null));
     }
 
     /**
@@ -72,7 +74,7 @@ public class Feature1Test {
         List<Country> countries = new ArrayList<>();
 
         // The empty list is passed to the method.
-        feature1.printCountryReport(countries);
+        assertDoesNotThrow(() -> feature1.printCountryReport(countries));
     }
 
     /**
@@ -90,7 +92,7 @@ public class Feature1Test {
         countriesWithNull.add(null);
 
         // This mixed list is passed to the method to verify it does not crash.
-        feature1.printCountryReport(countriesWithNull);
+        assertDoesNotThrow(() -> feature1.printCountryReport(countriesWithNull));
     }
 
     /**
@@ -104,6 +106,6 @@ public class Feature1Test {
         System.out.println("Actual Result  :");
 
         // The reusable valid list is passed directly to the method.
-        feature1.printCountryReport(validCountries);
+        assertDoesNotThrow(() -> feature1.printCountryReport(validCountries));
     }
 }
