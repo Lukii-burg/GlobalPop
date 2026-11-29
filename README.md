@@ -41,13 +41,13 @@ You can follow our tasks and progress here: [Group 4 Backlog / Kanban Board](htt
 
 | Matriculation Number | Code Review 1 | Code Review 2 |
 | :--- | :---: | :---: |
-| 40841080 (Thet Nyan Toe) | 18 | |
-| 40841085 (Aung Htoo Lin) | 18 | |
-| 40841086 (Saw Paul Mu Thaw) | 18 | |
-| 40870389 (Aung Pyae Hein) | 18 | |
-| 40870388 (Htet Paing Soe) | 18 | |
-| 40870390 (Wai Hlyan Htut Aung) | 10 | |
-| **Total** | **100** | |
+| 40841080 (Thet Nyan Toe) | 18 | 18 |
+| 40841085 (Aung Htoo Lin) | 18 | 18 |
+| 40841086 (Saw Paul Mu Thaw) | 18 | 18 |
+| 40870389 (Aung Pyae Hein) | 18 | 18 |
+| 40870388 (Htet Paing Soe) | 18 | 18 |
+| 40870390 (Wai Hlyan Htut Aung) | 10 | 10 |
+| **Total** | **100** | **100** |
 
 > **Note on Contribution Allocation:**  
 > The contribution percentage for Wai Hlyan Htut Aung (40870390) was adjusted to 10% due to persistent non-attendance at scheduled team meetings, frequent delay in completing assigned deliverables beyond agreed deadlines, and minimal active participation in overall collaborative project activities.
@@ -56,7 +56,7 @@ You can follow our tasks and progress here: [Group 4 Backlog / Kanban Board](htt
 
 ## Requirements Met
 
-22 requirements of 32 have been implemented, which is **68.75%**.
+32 requirements of 32 have been implemented, which is **100%**.
 
 | ID | Name | Met | Screenshot |
 | :--- | :--- | :---: | :--- |
@@ -82,3 +82,13 @@ You can follow our tasks and progress here: [Group 4 Backlog / Kanban Board](htt
 | 20 | The top N populated capital cities in the world where N is provided by the user. | Yes | ![Screenshot](Report_Images/Report20.png) |
 | 21 | The top N populated capital cities in a continent where N is provided by the user. | Yes | ![Screenshot](Report_Images/Report21.png) |
 | 22 | The top N populated capital cities in a region where N is provided by the user. | Yes | ![Screenshot](Report_Images/Report22.png) |
+| 23 | The population of people, people living in cities, and people not living in cities in each continent. | Yes | ![Screenshot](Report_Images/Report23.png) |
+| 24 | The population of people, people living in cities, and people not living in cities in each region. | Yes | ![Screenshot](Report_Images/Report24.png) |
+| 25 | The population of people, people living in cities, and people not living in cities in each country. | Yes | ![Screenshot](Report_Images/Report25.png) |
+| 26 | The population of the world. | Yes | ![Screenshot](Report_Images/Report26.png) |
+| 27 | The population of a continent. | Yes | ![Screenshot](Report_Images/Report27.png) |
+| 28 | The population of a region. | Yes | ![Screenshot](Report_Images/Report28.png) |
+| 29 | The population of a country. | Yes | ![Screenshot](Report_Images/Report29.png) |
+| 30 | The population of a district. | Yes | ![Screenshot](Report_Images/Report30.png) |
+| 31 | The population of a city. | Yes | ![Screenshot](Report_Images/Report31.png) |
+| 32 | The number of people who speak Chinese, English, Hindi, Spanish, and Arabic from greatest number to smallest, including the percentage of the world population. | Yes | ![Screenshot](Report_Images/Report32.png) |
