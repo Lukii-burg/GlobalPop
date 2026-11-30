@@ -9,41 +9,53 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
+import java.util.Locale;
 
+/**
+ * Feature 19: Displays all capital cities in a region, ordered by population.
+ */
 public class Feature19 {
 
+    private static final String REGION_NAME = "Southeast Asia";
+
     /**
-     * User enters region and system prints all its capital cities sorted by population.
+     * Runs Feature 19 using the default hardcoded region.
      */
     public void run() {
-        Scanner scanner = com.globalpop.ConsoleInput.getScanner();
-
-        System.out.println("\n--- Feature 19: All Capital Cities in a Region (Largest to Smallest) ---");
-        System.out.print("Enter Region name (e.g., Southeast Asia, Western Europe, Caribbean): ");
-
-        if (!scanner.hasNextLine()) {
-            System.out.println("No input available.");
-            return;
-        }
-
-        String region = scanner.nextLine().trim();
-
-        List<CapitalCity> capitalCities = getCapitalCitiesInRegion(region);
-        displayReport(capitalCities, region);
+        run(REGION_NAME);
     }
 
     /**
-     * Queries the database for all capital cities in the specified region, sorted descending by population.
+     * Queries and prints all capital cities in the specified region.
      */
-    private List<CapitalCity> getCapitalCitiesInRegion(String region) {
+    public void run(String region) {
+        System.out.println("\n--- Feature 19: All Capital Cities in a Region ---");
+        System.out.println("Selected region: " + region);
+
+        try {
+            List<CapitalCity> capitalCities = getCapitalCitiesInRegion(region);
+            displayReport(capitalCities, region);
+        } catch (SQLException e) {
+            System.err.println("Database error in Feature 19: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Queries the database for all capital cities in a region, sorted from largest to smallest population.
+     */
+    public List<CapitalCity> getCapitalCitiesInRegion(String region)
+            throws SQLException {
+
         List<CapitalCity> capitalCities = new ArrayList<>();
 
-        String query = "SELECT ci.Name AS CapitalCityName, co.Name AS CountryName, ci.Population AS CapitalPopulation " +
-                "FROM country co " +
-                "JOIN city ci ON co.Capital = ci.ID " +
-                "WHERE LOWER(co.Region) = LOWER(?) " +
-                "ORDER BY ci.Population DESC";
+        String query =
+                "SELECT ci.Name AS CapitalCityName, " +
+                        "co.Name AS CountryName, " +
+                        "ci.Population AS CapitalPopulation " +
+                        "FROM country co " +
+                        "JOIN city ci ON co.Capital = ci.ID " +
+                        "WHERE LOWER(co.Region) = LOWER(?) " +
+                        "ORDER BY ci.Population DESC, ci.Name ASC";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -52,43 +64,54 @@ public class Feature19 {
 
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
-                    CapitalCity capitalCity = new CapitalCity(
+                    capitalCities.add(new CapitalCity(
                             rs.getString("CapitalCityName"),
                             rs.getString("CountryName"),
                             rs.getInt("CapitalPopulation")
-                    );
-                    capitalCities.add(capitalCity);
+                    ));
                 }
             }
-
-        } catch (SQLException e) {
-            System.err.println("Database error: " + e.getMessage());
         }
 
         return capitalCities;
     }
 
     /**
-     * Formats and prints the report.
+     * Formats and prints the capital city report.
      */
-    private void displayReport(List<CapitalCity> capitalCities, String region) {
-        if (capitalCities.isEmpty()) {
-            System.out.println("\nNo capital cities found for region: \"" + region + "\"");
+    public void displayReport(
+            List<CapitalCity> capitalCities, String region) {
+
+        if (capitalCities == null || capitalCities.isEmpty()) {
+            System.out.println(
+                    "No capital cities found for region: " + region
+            );
             return;
         }
 
         System.out.println("\n==========================================================================");
-        System.out.printf("Report 19: CAPITAL CITIES IN REGION: %s (LARGEST TO SMALLEST)%n", region.toUpperCase());
+        System.out.printf("Report 19: CAPITAL CITIES IN REGION: %s%n",
+                region != null ? region.toUpperCase(Locale.ROOT) : "N/A");
+        System.out.println("Ordered by population: Largest to Smallest");
         System.out.println("==========================================================================");
-        System.out.printf("%-30s | %-25s | %-15s%n", "Capital City", "Country", "Population");
+        System.out.printf("%-30s | %-25s | %-15s%n",
+                "Capital City", "Country", "Population");
         System.out.println("--------------------------------------------------------------------------");
 
-        for (CapitalCity cc : capitalCities) {
+        int count = 0;
+
+        for (CapitalCity capitalCity : capitalCities) {
+            if (capitalCity == null) {
+                continue;
+            }
             System.out.printf("%-30s | %-25s | %,15d%n",
-                    cc.getCapitalCityName(),
-                    cc.getCountry(),
-                    cc.getPopulation());
+                    capitalCity.getCapitalCityName(),
+                    capitalCity.getCountry(),
+                    capitalCity.getPopulation());
+            count++;
         }
-        System.out.println("==========================================================================\n");
+
+        System.out.println("==========================================================================");
+        System.out.printf("Total capital cities displayed: %d%n", count);
     }
 }

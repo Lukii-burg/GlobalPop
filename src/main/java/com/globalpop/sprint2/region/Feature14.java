@@ -9,7 +9,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 /**
  * Class responsible for generating Feature 14 Report:
@@ -18,45 +17,27 @@ import java.util.Scanner;
 public class Feature14 {
 
     /**
-     * Public wrapper method called from Main to prompt the user for input,
-     * execute the database query, and display the report.
+     * Public wrapper method called from Main to execute and display the report.
+     * Uses hardcoded parameters instead of Scanner.
+     *
+     * @param region The geographic region name to filter by.
+     * @param n The maximum number of cities to display.
      */
-    public void generateAndDisplayReport() {
-        Scanner scanner = com.globalpop.ConsoleInput.getScanner();
-
-        // Prompt user to provide the region name safely using hasNextLine()
-        System.out.print("Enter the region name (e.g., Western Europe, Caribbean): ");
-        String region = "";
-        if (scanner.hasNextLine()) {
-            region = scanner.nextLine().trim();
-        }
-
-        // Prompt user to provide N (number of top cities) safely using hasNextLine()
-        System.out.print("Enter value for N (number of top populated cities to show): ");
-        int n = 5; // Default fallback value
-        if (scanner.hasNextLine()) {
-            String input = scanner.nextLine().trim();
-            try {
-                n = Integer.parseInt(input);
-            } catch (NumberFormatException e) {
-                System.err.println("Invalid number provided. Defaulting N to 5.");
-            }
-        }
-
+    public void generateAndDisplayReport(String region, int n) {
         // Print report header banner
         System.out.println("\n==================================================================================================");
         System.out.println(" REPORT 14: Top " + n + " Populated Cities in Region: " + region);
         System.out.println("==================================================================================================");
 
-        // Fetch list of top N cities from database using private method
+        // Fetch list of top N cities from database using package-private method
         List<City> cities = getTopNCitiesInRegion(region, n);
 
-        // Print fetched cities using private formatting method
+        // Print fetched cities using package-private formatting method
         printCityReport(cities);
     }
 
     /**
-     * Private method to fetch the top N cities in a specific region sorted by population descending.
+     * Package-private method to fetch the top N cities in a specific region sorted by population descending.
      * Joins the 'city' table with the 'country' table to filter by Region, and applies a LIMIT clause.
      * Includes annotation to suppress IDE unresolved table inspection warnings.
      *
@@ -65,7 +46,7 @@ public class Feature14 {
      * @return List of City objects ordered by population (highest first).
      */
     @SuppressWarnings("SqlResolve")
-    private List<City> getTopNCitiesInRegion(String region, int n) {
+    List<City> getTopNCitiesInRegion(String region, int n) {
         // Initialize an empty list to store City objects
         List<City> cityList = new ArrayList<>();
 
@@ -112,11 +93,12 @@ public class Feature14 {
     }
 
     /**
-     * Private helper method to print city records in a formatted table layout.
+     * Helper method to print city records in a formatted table layout.
+     * Changed from private to package-private to allow JUnit testing access.
      *
      * @param cities List of City records to print.
      */
-    private void printCityReport(List<City> cities) {
+    void printCityReport(List<City> cities) {
         // Check if list is null or empty
         if (cities == null || cities.isEmpty()) {
             // Display notice when no data was found
@@ -133,18 +115,30 @@ public class Feature14 {
         // Print table divider line
         System.out.println("------------------------------------------------------------------------------------------------------------------");
 
+        // Create a counter variable before the loop
+        int printedCount = 0;
+
         // Iterate through each city and print formatted row using getCityName()
         for (City city : cities) {
+
+            // Added safety check to skip null objects and prevent application crashes
+            if (city == null) {
+                continue;
+            }
+
             System.out.printf(rowFormat,
                     city.getCityName(),
                     city.getCountry(),
                     city.getDistrict(),
                     city.getPopulation()
             );
+
+            // Increase the count for every valid city printed
+            printedCount++;
         }
 
-        // Print footer summary with total count
+        // Print footer summary using the accurate printed count
         System.out.println("------------------------------------------------------------------------------------------------------------------");
-        System.out.printf("Total Cities Listed: %d%n", cities.size());
+        System.out.printf("Total Cities Listed: %d%n", printedCount);
     }
 }
