@@ -2,6 +2,16 @@
 
 GlobalPop is a Java-based population reporting system developed for the DevOps Project by Group 4 of Edinburgh Napier University. It serves as a collaborative platform where all team members contribute to the design, implementation, and delivery of the project.
 
+## Badges
+
+[![GlobalPop CI](https://github.com/Lukii-burg/GlobalPop/actions/workflows/main.yml/badge.svg?branch=develop)](https://github.com/Lukii-burg/GlobalPop/actions/workflows/main.yml)
+[![Codecov](https://codecov.io/gh/Lukii-burg/GlobalPop/branch/develop/graph/badge.svg)](https://codecov.io/gh/Lukii-burg/GlobalPop)
+[![Java](https://img.shields.io/badge/Java-25-orange?logo=openjdk&logoColor=white)](https://openjdk.org/projects/jdk/25/)
+[![Maven](https://img.shields.io/badge/Maven-Build-C71A36?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
+[![MySQL](https://img.shields.io/badge/Database-MySQL_8.0-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Docker](https://img.shields.io/badge/Container-Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![License](https://img.shields.io/badge/License-Academic-lightgrey)](#project-information)
+
 ## Project Information
 
 - **Project:** GlobalPop
