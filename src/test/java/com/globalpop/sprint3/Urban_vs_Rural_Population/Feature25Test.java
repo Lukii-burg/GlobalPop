@@ -1,9 +1,9 @@
 package com.globalpop.sprint3.Urban_vs_Rural_Population;
 
-
 import com.globalpop.model.PopulationLivingInVsOutOfCities;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
@@ -11,14 +11,16 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Unit tests for Feature 25.
  * Feature 25 shows the total population, city population, and non-city population for each country.
  * These tests make sure the program does not crash when given bad or missing data.
  */
-public class Feature25Test {
+class Feature25Test {
 
     static Feature25 feature25;
     static List<PopulationLivingInVsOutOfCities> validReports;
@@ -54,7 +56,7 @@ public class Feature25Test {
         System.out.println("Expected Result: Print 'No country population data was found.'");
         System.out.println("Actual Result  :");
 
-        feature25.displayReport(null);
+        assertDoesNotThrow(() -> feature25.displayReport(null));
     }
 
     /**
@@ -68,7 +70,7 @@ public class Feature25Test {
         System.out.println("Actual Result  :");
 
         List<PopulationLivingInVsOutOfCities> emptyList = new ArrayList<>();
-        feature25.displayReport(emptyList);
+        assertDoesNotThrow(() -> feature25.displayReport(emptyList));
     }
 
     /**
@@ -84,7 +86,7 @@ public class Feature25Test {
         List<PopulationLivingInVsOutOfCities> reportsWithNull = new ArrayList<>(validReports);
         reportsWithNull.add(null);
 
-        feature25.displayReport(reportsWithNull);
+        assertDoesNotThrow(() -> feature25.displayReport(reportsWithNull));
     }
 
     /**
@@ -97,7 +99,7 @@ public class Feature25Test {
         System.out.println("Expected Result: Print table with 5 countries and their city vs non-city populations.");
         System.out.println("Actual Result  :");
 
-        feature25.displayReport(validReports);
+        assertDoesNotThrow(() -> feature25.displayReport(validReports));
     }
 
     @Test

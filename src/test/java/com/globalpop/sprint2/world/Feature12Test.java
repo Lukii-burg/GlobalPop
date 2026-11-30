@@ -8,12 +8,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+
 /**
  * Unit tests for Feature 12.
  * Feature 12 shows the top N populated cities in the world.
  * These tests make sure the program does not crash when given bad or missing data.
  */
-public class Feature12Test {
+class Feature12Test {
 
     static Feature12 feature12;
     static List<City> validCities;
@@ -50,7 +52,7 @@ public class Feature12Test {
         System.out.println("Expected Result: Print 'No cities found.'");
         System.out.println("Actual Result  :");
 
-        feature12.displayReport(null, TEST_LIMIT);
+        assertDoesNotThrow(() -> feature12.displayReport(null, TEST_LIMIT));
     }
 
     /**
@@ -64,7 +66,7 @@ public class Feature12Test {
         System.out.println("Actual Result  :");
 
         List<City> emptyList = new ArrayList<>();
-        feature12.displayReport(emptyList, TEST_LIMIT);
+        assertDoesNotThrow(() -> feature12.displayReport(emptyList, TEST_LIMIT));
     }
 
     /**
@@ -80,7 +82,7 @@ public class Feature12Test {
         List<City> citiesWithNull = new ArrayList<>(validCities);
         citiesWithNull.add(null);
 
-        feature12.displayReport(citiesWithNull, TEST_LIMIT);
+        assertDoesNotThrow(() -> feature12.displayReport(citiesWithNull, TEST_LIMIT));
     }
 
     /**
@@ -93,6 +95,6 @@ public class Feature12Test {
         System.out.println("Expected Result: Print table with 5 top world cities.");
         System.out.println("Actual Result  :");
 
-        feature12.displayReport(validCities, TEST_LIMIT);
+        assertDoesNotThrow(() -> feature12.displayReport(validCities, TEST_LIMIT));
     }
 }

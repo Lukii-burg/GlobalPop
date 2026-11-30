@@ -137,12 +137,12 @@ public class Feature32 {
 
         System.out.println("--------------------------------------------------------------------------");
 
-        for (Language language : reports) {
+        for (Language languageName : reports) {
             System.out.printf(
                     "%-15s %,25d %24.2f%%%n",
-                    language.getLanguage(),
-                    language.getSpeakers(),
-                    language.getWorldPercentage()
+                    languageName.getLanguageName(),
+                    languageName.getSpeakers(),
+                    languageName.getWorldPercentage()
             );
         }
 
@@ -150,4 +150,3 @@ public class Feature32 {
         System.out.printf("Total languages displayed: %d%n", reports.size());
     }
 }
-

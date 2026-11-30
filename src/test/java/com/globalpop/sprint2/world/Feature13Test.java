@@ -1,4 +1,3 @@
-
 package com.globalpop.sprint2.world;
 
 import com.globalpop.model.City;
@@ -11,7 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Feature13Test {
 

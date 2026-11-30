@@ -7,7 +7,7 @@ import java.sql.SQLException;
 /**
  * Utility class providing connection management for the MySQL database.
  */
-public class DatabaseConnection {
+public final class DatabaseConnection {
 
     /**
      * Database host.

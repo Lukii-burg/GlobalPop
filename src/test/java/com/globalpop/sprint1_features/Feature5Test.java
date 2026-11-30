@@ -1,4 +1,3 @@
-
 package com.globalpop.sprint1_features;
 
 import com.globalpop.model.Country;
@@ -12,7 +11,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Feature5Test {
 
@@ -39,10 +39,10 @@ class Feature5Test {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
 
-        try {
-            System.setOut(new PrintStream(
-                    output, true, StandardCharsets.UTF_8
-            ));
+        try (PrintStream testOut = new PrintStream(
+                output, true, StandardCharsets.UTF_8
+        )) {
+            System.setOut(testOut);
 
             feature5.displayReport(continent, countries, limit);
 

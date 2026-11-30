@@ -2,8 +2,15 @@ package com.globalpop.sprint2.capital;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Collections;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Feature18Test {
 
@@ -36,20 +43,17 @@ class Feature18Test {
         );
     }
 
-
     @Test
     @DisplayName("Should display a message when no capital cities are found")
     void testDisplayReportEmpty() {
-        java.io.ByteArrayOutputStream output =
-                new java.io.ByteArrayOutputStream();
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
 
-        java.io.PrintStream originalOut = System.out;
-
-        try {
-            System.setOut(new java.io.PrintStream(output));
+        try (PrintStream testOut = new PrintStream(output, true, StandardCharsets.UTF_8)) {
+            System.setOut(testOut);
 
             feature18.displayReport(
-                    java.util.Collections.emptyList(),
+                    Collections.emptyList(),
                     "Antarctica"
             );
 
@@ -57,7 +61,7 @@ class Feature18Test {
             System.setOut(originalOut);
         }
 
-        String report = output.toString();
+        String report = output.toString(StandardCharsets.UTF_8);
 
         assertTrue(report.contains(
                 "No capital cities found for continent: Antarctica"

@@ -3,14 +3,19 @@ package com.globalpop.sprint3.General_Population_Totals;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * This class runs integration tests for Feature 27.
  * It connects to the live MySQL database in Docker to check if the SQL SUM query
  * calculates the total population for one chosen continent.
  */
-public class Feature27IT {
+class Feature27IT {
 
     // Stores the Feature27 object used to run the database methods during testing
     static Feature27 feature27;
@@ -74,14 +79,12 @@ public class Feature27IT {
     @Test
     void testGenerateAndDisplayReport() {
 
-        java.io.ByteArrayOutputStream output =
-                new java.io.ByteArrayOutputStream();
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        PrintStream originalErr = System.err;
 
-        java.io.PrintStream originalOut = System.out;
-        java.io.PrintStream originalErr = System.err;
-
-        try (java.io.PrintStream testOut = new java.io.PrintStream(
-                output, true, java.nio.charset.StandardCharsets.UTF_8)) {
+        try (PrintStream testOut = new PrintStream(
+                output, true, StandardCharsets.UTF_8)) {
 
             System.setOut(testOut);
             System.setErr(testOut);
@@ -93,9 +96,7 @@ public class Feature27IT {
             System.setErr(originalErr);
         }
 
-        String report = output.toString(
-                java.nio.charset.StandardCharsets.UTF_8
-        );
+        String report = output.toString(StandardCharsets.UTF_8);
 
         assertTrue(report.contains(
                 "REPORT 27: Total Population of Continent: Asia"
@@ -103,6 +104,5 @@ public class Feature27IT {
 
         assertTrue(report.contains("Asia Population:"));
     }
-
 
 }

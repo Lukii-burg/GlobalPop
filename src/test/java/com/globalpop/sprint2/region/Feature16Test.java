@@ -8,12 +8,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+
 /**
  * Unit tests for Feature 16.
  * Feature 16 shows the top N populated cities in a district.
  * These tests make sure the program does not crash when given bad or missing data.
  */
-public class Feature16Test {
+class Feature16Test {
 
     static Feature16 feature16;
     static List<City> validCities;
@@ -51,7 +53,7 @@ public class Feature16Test {
         System.out.println("Expected Result: Print 'No cities found for district: \"California\"'");
         System.out.println("Actual Result  :");
 
-        feature16.displayReport(null, TEST_DISTRICT, TEST_LIMIT);
+        assertDoesNotThrow(() -> feature16.displayReport(null, TEST_DISTRICT, TEST_LIMIT));
     }
 
     /**
@@ -65,7 +67,7 @@ public class Feature16Test {
         System.out.println("Actual Result  :");
 
         List<City> emptyList = new ArrayList<>();
-        feature16.displayReport(emptyList, TEST_DISTRICT, TEST_LIMIT);
+        assertDoesNotThrow(() -> feature16.displayReport(emptyList, TEST_DISTRICT, TEST_LIMIT));
     }
 
     /**
@@ -81,7 +83,7 @@ public class Feature16Test {
         List<City> citiesWithNull = new ArrayList<>(validCities);
         citiesWithNull.add(null);
 
-        feature16.displayReport(citiesWithNull, TEST_DISTRICT, TEST_LIMIT);
+        assertDoesNotThrow(() -> feature16.displayReport(citiesWithNull, TEST_DISTRICT, TEST_LIMIT));
     }
 
     /**
@@ -94,6 +96,6 @@ public class Feature16Test {
         System.out.println("Expected Result: Print table with 5 top cities in California.");
         System.out.println("Actual Result  :");
 
-        feature16.displayReport(validCities, TEST_DISTRICT, TEST_LIMIT);
+        assertDoesNotThrow(() -> feature16.displayReport(validCities, TEST_DISTRICT, TEST_LIMIT));
     }
 }

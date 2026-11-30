@@ -11,7 +11,7 @@ class LanguageTest {
     void testDefaultConstructor() {
         Language language = new Language();
 
-        assertNull(language.getLanguage());
+        assertNull(language.getLanguageName());
         assertEquals(0L, language.getSpeakers());
         assertEquals(0.0, language.getWorldPercentage());
     }
@@ -21,7 +21,7 @@ class LanguageTest {
         Language language =
                 new Language("English", 1500000000L, 18.5);
 
-        assertEquals("English", language.getLanguage());
+        assertEquals("English", language.getLanguageName());
         assertEquals(1500000000L, language.getSpeakers());
         assertEquals(18.5, language.getWorldPercentage(), 0.001);
     }
@@ -30,9 +30,9 @@ class LanguageTest {
     void testSetLanguage() {
         Language language = new Language();
 
-        language.setLanguage("Chinese");
+        language.setLanguageName("Chinese");
 
-        assertEquals("Chinese", language.getLanguage());
+        assertEquals("Chinese", language.getLanguageName());
     }
 
     @Test

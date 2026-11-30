@@ -1,15 +1,19 @@
-
 package com.globalpop.sprint2.capital;
 
 import com.globalpop.model.CapitalCity;
 import org.junit.jupiter.api.Test;
+
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Feature17Test {
 
@@ -73,7 +77,6 @@ class Feature17Test {
         assertEquals(0, capital.getPopulation());
     }
 
-
     @Test
     void testPrintCapitalCityReportWithEmptyList() {
         Feature17 feature = new Feature17();
@@ -82,8 +85,8 @@ class Feature17Test {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
 
-        try {
-            System.setOut(new PrintStream(output, true, StandardCharsets.UTF_8));
+        try (PrintStream testOut = new PrintStream(output, true, StandardCharsets.UTF_8)) {
+            System.setOut(testOut);
             feature.printCapitalCityReport(emptyList);
         } finally {
             System.setOut(originalOut);
@@ -108,8 +111,8 @@ class Feature17Test {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
 
-        try {
-            System.setOut(new PrintStream(output, true, StandardCharsets.UTF_8));
+        try (PrintStream testOut = new PrintStream(output, true, StandardCharsets.UTF_8)) {
+            System.setOut(testOut);
             feature.printCapitalCityReport(capitals);
         } finally {
             System.setOut(originalOut);
@@ -137,8 +140,8 @@ class Feature17Test {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         PrintStream originalErr = System.err;
 
-        try {
-            System.setErr(new PrintStream(output, true, StandardCharsets.UTF_8));
+        try (PrintStream testErr = new PrintStream(output, true, StandardCharsets.UTF_8)) {
+            System.setErr(testErr);
             assertDoesNotThrow(feature::generateAndDisplayReport);
         } finally {
             System.setErr(originalErr);

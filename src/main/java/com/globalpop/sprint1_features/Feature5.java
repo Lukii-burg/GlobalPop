@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Feature 5:
@@ -107,7 +108,7 @@ public class Feature5 {
     ) {
         System.out.println("\n==============================================================");
         System.out.println("REPORT 5: TOP " + limit + " POPULATED COUNTRIES IN "
-                + (continent == null ? "N/A" : continent.toUpperCase()));
+                + (continent == null ? "N/A" : continent.toUpperCase(Locale.ROOT)));
         System.out.println("==============================================================");
 
         System.out.printf(

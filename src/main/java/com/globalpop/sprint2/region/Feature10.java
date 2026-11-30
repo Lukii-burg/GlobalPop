@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Feature 10:
@@ -91,7 +92,7 @@ public class Feature10 {
     private void printCityReport(List<City> cities, String countryName) {
 
         System.out.println("\n==============================================================");
-        System.out.println("REPORT 10: ALL CITIES IN " + countryName.toUpperCase());
+        System.out.println("REPORT 10: ALL CITIES IN " + countryName.toUpperCase(Locale.ROOT));
         System.out.println("ORDERED BY POPULATION: LARGEST TO SMALLEST");
         System.out.println("==============================================================");
 

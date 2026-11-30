@@ -1,4 +1,3 @@
-
 package com.globalpop;
 
 import com.globalpop.sprint1_features.*;
@@ -24,7 +23,7 @@ public class Main {
         System.out.println("==============================================");
 
         if (args.length == 0 ||
-                (args.length == 1 && args[0].equalsIgnoreCase("all"))) {
+                (args.length == 1 && "all".equalsIgnoreCase(args[0]))) {
 
             System.out.println("Running all connected features...\n");
 
@@ -70,7 +69,7 @@ public class Main {
         try {
             runFeature(featureNumber);
 
-        } catch (Exception e) {
+        } catch (SQLException e) {
 
             System.err.println(
                     "Error running Feature " + featureNumber

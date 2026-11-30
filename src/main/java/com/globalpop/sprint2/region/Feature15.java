@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class Feature15 {
 
@@ -83,7 +84,7 @@ public class Feature15 {
         ) {
 
             statement.setString(
-                    1, countryCode.toUpperCase()
+                    1, countryCode.toUpperCase(Locale.ROOT)
             );
 
             statement.setInt(2, n);

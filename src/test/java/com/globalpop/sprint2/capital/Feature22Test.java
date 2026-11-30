@@ -1,25 +1,25 @@
-
 package com.globalpop.sprint2.capital;
 
 import com.globalpop.model.CapitalCity;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Feature22Test {
 
     private Feature22 feature22;
     private ByteArrayOutputStream output;
+    private PrintStream testOut;
     private PrintStream originalOut;
 
     private static final String TEST_REGION = "Southeast Asia";
@@ -33,7 +33,8 @@ class Feature22Test {
 
         output = new ByteArrayOutputStream();
         originalOut = System.out;
-        System.setOut(new PrintStream(output, true, StandardCharsets.UTF_8));
+        testOut = new PrintStream(output, true, StandardCharsets.UTF_8);
+        System.setOut(testOut);
 
         validCapitalCities = new ArrayList<>(List.of(
                 new CapitalCity("Jakarta", "Indonesia", 9604900),
@@ -48,9 +49,12 @@ class Feature22Test {
         return output.toString(StandardCharsets.UTF_8);
     }
 
-    @org.junit.jupiter.api.AfterEach
+    @AfterEach
     void restoreOutput() {
         System.setOut(originalOut);
+        if (testOut != null) {
+            testOut.close();
+        }
     }
 
     @Test
@@ -167,12 +171,12 @@ class Feature22Test {
         ByteArrayOutputStream errorOutput = new ByteArrayOutputStream();
         PrintStream originalErr = System.err;
 
-        try {
-            System.setErr(new PrintStream(
-                    errorOutput,
-                    true,
-                    StandardCharsets.UTF_8
-            ));
+        try (PrintStream testErr = new PrintStream(
+                errorOutput,
+                true,
+                StandardCharsets.UTF_8
+        )) {
+            System.setErr(testErr);
 
             failingFeature.run("Southeast Asia", 5);
 

@@ -66,7 +66,7 @@ class Feature28Test {
         assertTrue(mockRegionTotals.containsKey("Caribbean"));
         assertEquals(0L, mockRegionTotals.get("Caribbean")[1]);
 
-        printMockPopulationReport("Unknown Region", null);
+        printMockPopulationReport("Unknown Region", (long[]) null);
         printMockPopulationReport("Caribbean", mockRegionTotals.get("Caribbean"));
     }
 
@@ -92,9 +92,9 @@ class Feature28Test {
      * Prints a formatted mock region population summary to the console for unit test inspection.
      *
      * @param regionName  Selected region name
-     * @param summaryData Array containing {totalCountries, totalPopulation}, or null if not found
+     * @param summaryData Varargs/array containing {totalCountries, totalPopulation}, or null if not found
      */
-    private void printMockPopulationReport(String regionName, long[] summaryData) {
+    private void printMockPopulationReport(String regionName, long... summaryData) {
         System.out.println();
         System.out.println("============================================================");
         System.out.println("Report 28: POPULATION OF A REGION");

@@ -3,14 +3,18 @@ package com.globalpop.sprint2.capital;
 import com.globalpop.model.CapitalCity;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.sql.SQLException;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Feature21Test {
 
@@ -195,7 +199,6 @@ class Feature21Test {
         assertDoesNotThrow(feature21::run);
     }
 
-
     @Test
     void testDisplayReportWithEmptyList() {
         List<CapitalCity> emptyList = new ArrayList<>();
@@ -203,10 +206,10 @@ class Feature21Test {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
 
-        try {
-            System.setOut(new PrintStream(
-                    output, true, StandardCharsets.UTF_8
-            ));
+        try (PrintStream testOut = new PrintStream(
+                output, true, StandardCharsets.UTF_8
+        )) {
+            System.setOut(testOut);
 
             Feature21.displayReport(emptyList, "Antarctica", 10);
 
@@ -234,10 +237,10 @@ class Feature21Test {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
 
-        try {
-            System.setOut(new PrintStream(
-                    output, true, StandardCharsets.UTF_8
-            ));
+        try (PrintStream testOut = new PrintStream(
+                output, true, StandardCharsets.UTF_8
+        )) {
+            System.setOut(testOut);
 
             Feature21.displayReport(capitals, "Asia", 10);
 

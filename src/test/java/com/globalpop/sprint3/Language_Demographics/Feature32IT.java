@@ -37,8 +37,8 @@ class Feature32IT {
 
         for (Language language : reports) {
             assertTrue(
-                    EXPECTED_LANGUAGES.contains(language.getLanguage()),
-                    "Unexpected language: " + language.getLanguage()
+                    EXPECTED_LANGUAGES.contains(language.getLanguageName()),
+                    "Unexpected language: " + language.getLanguageName()
             );
         }
     }
@@ -52,8 +52,8 @@ class Feature32IT {
         List<Language> reports = feature.getLanguageReports();
 
         for (Language language : reports) {
-            assertNotNull(language.getLanguage());
-            assertFalse(language.getLanguage().isBlank());
+            assertNotNull(language.getLanguageName());
+            assertFalse(language.getLanguageName().isBlank());
 
             assertTrue(language.getSpeakers() >= 0);
 

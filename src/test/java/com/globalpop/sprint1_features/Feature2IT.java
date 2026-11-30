@@ -1,4 +1,3 @@
-
 package com.globalpop.sprint1_features;
 
 import com.globalpop.model.Country;
@@ -67,7 +66,7 @@ class Feature2IT {
                 "Lowercase Asia search should return countries");
 
         assertTrue(countries.stream().allMatch(
-                country -> country.getContinent().equalsIgnoreCase("asia")
+                country -> "asia".equalsIgnoreCase(country.getContinent())
         ));
     }
 }

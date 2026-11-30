@@ -3,7 +3,7 @@ package com.globalpop.sprint1_features;
 import com.globalpop.model.Country;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
@@ -11,7 +11,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Unit tests for Feature 6:
@@ -19,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * Ensures displayReport handles null, empty, and valid data safely,
  * and validates input arguments for getTopNCountriesInRegion.
  */
-public class Feature6Test {
+class Feature6Test {
 
     static Feature6 feature6;
     static List<Country> validCountries;
@@ -36,6 +38,7 @@ public class Feature6Test {
         c.setCapital(capital);
         return c;
     }
+
     private String captureOutput(Runnable action) {
         PrintStream originalOut = System.out;
         ByteArrayOutputStream output = new ByteArrayOutputStream();
@@ -73,7 +76,7 @@ public class Feature6Test {
         System.out.println("Expected Result: Print 'No countries found for region: \"Southeast Asia\"'");
         System.out.println("Actual Result  :");
 
-        feature6.displayReport(null, TEST_REGION, TEST_LIMIT);
+        assertDoesNotThrow(() -> feature6.displayReport(null, TEST_REGION, TEST_LIMIT));
     }
 
     @Test
@@ -83,7 +86,7 @@ public class Feature6Test {
         System.out.println("Actual Result  :");
 
         List<Country> emptyList = new ArrayList<>();
-        feature6.displayReport(emptyList, TEST_REGION, TEST_LIMIT);
+        assertDoesNotThrow(() -> feature6.displayReport(emptyList, TEST_REGION, TEST_LIMIT));
     }
 
     @Test
@@ -95,7 +98,7 @@ public class Feature6Test {
         List<Country> countriesWithNull = new ArrayList<>(validCountries);
         countriesWithNull.add(null);
 
-        feature6.displayReport(countriesWithNull, TEST_REGION, TEST_LIMIT);
+        assertDoesNotThrow(() -> feature6.displayReport(countriesWithNull, TEST_REGION, TEST_LIMIT));
     }
 
     @Test
@@ -124,6 +127,7 @@ public class Feature6Test {
         assertThrows(IllegalArgumentException.class, () -> feature6.getTopNCountriesInRegion("Southeast Asia", 0));
         assertThrows(IllegalArgumentException.class, () -> feature6.getTopNCountriesInRegion("Southeast Asia", -3));
     }
+
     @Test
     void testDisplayReportNullRegion() {
         String output = captureOutput(
