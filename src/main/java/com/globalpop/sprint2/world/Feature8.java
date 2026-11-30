@@ -1,3 +1,4 @@
+
 package com.globalpop.sprint2.world;
 
 import com.globalpop.database.DatabaseConnection;
@@ -9,46 +10,63 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
+import java.util.Locale;
 
 public class Feature8 {
 
+    private static final String DEFAULT_CONTINENT = "Asia";
+
     /**
-     * Asks user for a continent and prints all its cities by population.
+     * Runs Feature 8 using the default continent.
      */
-    public void run() {
-        Scanner scanner = com.globalpop.ConsoleInput.getScanner();
-
-        System.out.println("\n--- Feature 8: All Cities in a Continent (Largest to Smallest Population) ---");
-        System.out.print("Enter Continent name (e.g Asia, Europe, Africa): ");
-
-        if (!scanner.hasNextLine()) {
-            System.out.println("No input available.");
-            return;
-        }
-
-        String continent = scanner.nextLine().trim();
-
-        List<City> cities = getCitiesInContinent(continent);
-        displayReport(cities, continent);
+    public void run() throws SQLException {
+        run(DEFAULT_CONTINENT);
     }
 
     /**
-     * Queries the database for all cities in the given continent, sorted descending by population.
+     * Queries and prints all cities in the specified continent.
      */
-    private List<City> getCitiesInContinent(String continent) {
+    public void run(String continent) throws SQLException {
+        System.out.println(
+                "\n--- Feature 8: All Cities in a Continent "
+                        + "(Largest to Smallest Population) ---"
+        );
+
+        if (continent == null || continent.isBlank()) {
+            System.out.println("Continent cannot be empty.");
+            return;
+        }
+
+        List<City> cities = getCitiesInContinent(continent.trim());
+        displayReport(cities, continent.trim());
+    }
+
+    /**
+     * Retrieves all cities in a continent, ordered by population.
+     */
+    public List<City> getCitiesInContinent(String continent)
+            throws SQLException {
+
+        if (continent == null || continent.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Continent cannot be empty."
+            );
+        }
+
         List<City> cities = new ArrayList<>();
 
-        String query = "SELECT ci.Name AS CityName, co.Name AS CountryName, ci.District, ci.Population " +
-                "FROM city ci " +
-                "JOIN country co ON ci.CountryCode = co.Code " +
-                "WHERE LOWER(co.Continent) = LOWER(?) " +
-                "ORDER BY ci.Population DESC";
+        String query =
+                "SELECT ci.Name AS CityName, co.Name AS CountryName, "
+                        + "ci.District, ci.Population "
+                        + "FROM city ci "
+                        + "JOIN country co ON ci.CountryCode = co.Code "
+                        + "WHERE LOWER(co.Continent) = LOWER(?) "
+                        + "ORDER BY ci.Population DESC, ci.Name ASC";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
-            stmt.setString(1, continent);
+            stmt.setString(1, continent.trim());
 
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
@@ -58,39 +76,70 @@ public class Feature8 {
                             rs.getString("District"),
                             rs.getInt("Population")
                     );
+
                     cities.add(city);
                 }
             }
-
-        } catch (SQLException e) {
-            System.err.println("Database error: " + e.getMessage());
         }
 
         return cities;
     }
 
     /**
-     * Formats and prints the full continent city report.
+     * Displays the continent city report.
      */
-    private void displayReport(List<City> cities, String continent) {
-        if (cities.isEmpty()) {
-            System.out.println("\nNo cities found for continent: \"" + continent + "\"");
+    public void displayReport(List<City> cities, String continent) {
+
+        if (cities == null || cities.isEmpty()) {
+            System.out.println(
+                    "\nNo cities found for continent: \""
+                            + continent + "\""
+            );
             return;
         }
 
-        System.out.println("\n==========================================================================================");
-        System.out.printf("Report 8: CITIES IN CONTINENT: %s (LARGEST TO SMALLEST POPULATION)%n", continent.toUpperCase());
-        System.out.println("==========================================================================================");
-        System.out.printf("%-25s | %-25s | %-20s | %-15s%n", "City", "Country", "District", "Population");
-        System.out.println("------------------------------------------------------------------------------------------");
+        System.out.println(
+                "\n=========================================================================================="
+        );
 
-        for (City c : cities) {
-            System.out.printf("%-25s | %-25s | %-20s | %,15d%n",
-                    c.getCityName(),
-                    c.getCountry(),
-                    c.getDistrict(),
-                    c.getPopulation());
+        System.out.printf(
+                "Report 8: CITIES IN CONTINENT: %s "
+                        + "(LARGEST TO SMALLEST POPULATION)%n",
+                continent != null ? continent.toUpperCase(Locale.ROOT) : "N/A"
+        );
+
+        System.out.println(
+                "=========================================================================================="
+        );
+
+        System.out.printf(
+                "%-25s | %-25s | %-20s | %-15s%n",
+                "City",
+                "Country",
+                "District",
+                "Population"
+        );
+
+        System.out.println(
+                "------------------------------------------------------------------------------------------"
+        );
+
+        for (City city : cities) {
+            if (city == null) {
+                continue;
+            }
+
+            System.out.printf(
+                    "%-25s | %-25s | %-20s | %,15d%n",
+                    city.getCityName(),
+                    city.getCountry(),
+                    city.getDistrict(),
+                    city.getPopulation()
+            );
         }
-        System.out.println("==========================================================================================\n");
+
+        System.out.println(
+                "==========================================================================================\n"
+        );
     }
 }
